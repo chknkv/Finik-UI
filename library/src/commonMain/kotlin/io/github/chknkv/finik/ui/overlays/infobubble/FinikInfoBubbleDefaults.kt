@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.infobubble
+package io.github.chknkv.finik.ui.overlays.infobubble
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable

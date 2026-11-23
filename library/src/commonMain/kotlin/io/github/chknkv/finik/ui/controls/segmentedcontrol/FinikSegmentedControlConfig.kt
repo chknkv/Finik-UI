@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.segmentedcontrol
+package io.github.chknkv.finik.ui.controls.segmentedcontrol
 
 import androidx.compose.runtime.Immutable
 

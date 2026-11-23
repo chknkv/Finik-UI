@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.cell
+package io.github.chknkv.finik.ui.cells.cell
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -46,8 +46,8 @@ import androidx.compose.ui.unit.LayoutDirection
  *
  * ```kotlin
  * import androidx.compose.runtime.Composable
- * import io.github.chknkv.finik.ui.cell.FinikCell
- * import io.github.chknkv.finik.ui.cell.FinikCellConfig
+ * import io.github.chknkv.finik.ui.cells.cell.FinikCell
+ * import io.github.chknkv.finik.ui.cells.cell.FinikCellConfig
  *
  * @Composable
  * fun AccountRow(openAccount: () -> Unit) {
@@ -65,9 +65,9 @@ import androidx.compose.ui.unit.LayoutDirection
  * import androidx.compose.ui.graphics.Color
  * import androidx.compose.ui.graphics.painter.Painter
  * import androidx.compose.ui.unit.dp
- * import io.github.chknkv.finik.ui.cell.FinikCell
- * import io.github.chknkv.finik.ui.cell.FinikCellConfig
- * import io.github.chknkv.finik.ui.cell.FinikCellDefaults
+ * import io.github.chknkv.finik.ui.cells.cell.FinikCell
+ * import io.github.chknkv.finik.ui.cells.cell.FinikCellConfig
+ * import io.github.chknkv.finik.ui.cells.cell.FinikCellDefaults
  *
  * @Composable
  * fun PlanRow(icon: Painter) {

@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.segmentedcontrol
+package io.github.chknkv.finik.ui.controls.segmentedcontrol
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,9 +37,9 @@ import kotlinx.coroutines.flow.flow
  * import androidx.compose.runtime.Composable
  * import androidx.compose.runtime.mutableIntStateOf
  * import androidx.compose.runtime.remember
- * import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControl
- * import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlConfig
- * import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlConfig.Option
+ * import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControl
+ * import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlConfig
+ * import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlConfig.Option
  *
  * @Composable
  * fun LanguagePicker() {
@@ -59,10 +59,10 @@ import kotlinx.coroutines.flow.flow
  * import androidx.compose.runtime.mutableIntStateOf
  * import androidx.compose.runtime.remember
  * import androidx.compose.ui.unit.dp
- * import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControl
- * import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlConfig
- * import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlConfig.Option
- * import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlDefaults
+ * import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControl
+ * import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlConfig
+ * import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlConfig.Option
+ * import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlDefaults
  *
  * @Composable
  * fun PeriodPicker() {

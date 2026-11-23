@@ -2,11 +2,12 @@ package io.github.chknkv.finik.ui.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import io.github.chknkv.finik.ui.cell.FinikCellStyle
-import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupStyle
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleStyle
-import io.github.chknkv.finik.ui.label.FinikLabelStyle
-import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlStyle
+import io.github.chknkv.finik.ui.cells.cell.FinikCellStyle
+import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupStyle
+import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlStyle
+import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelStyle
+import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceStyle
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleStyle
 
 /**
  * Customizes component styles within a [FinikTheme] subtree.
@@ -22,6 +23,8 @@ import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlStyle
  * The default preserves the resolved row style.
  * @property cellGroup Transforms the group surface and its resolved row style after parent
  * customizations. The default preserves both.
+ * @property surface Transforms each surface style after parent customizations.
+ * The default preserves its fill, outline, shape and padding.
  */
 @Immutable
 class FinikComponentStyles(
@@ -30,6 +33,7 @@ class FinikComponentStyles(
     val segmentedControl: @Composable (FinikSegmentedControlStyle) -> FinikSegmentedControlStyle = { it },
     val cell: @Composable (FinikCellStyle) -> FinikCellStyle = { it },
     val cellGroup: @Composable (FinikCellGroupStyle) -> FinikCellGroupStyle = { it },
+    val surface: @Composable (FinikSurfaceStyle) -> FinikSurfaceStyle = { it },
 ) {
     /**
      * Combines the transforms of two nested themes.
@@ -43,5 +47,6 @@ class FinikComponentStyles(
             segmentedControl = { defaults -> overrides.segmentedControl(segmentedControl(defaults)) },
             cell = { defaults -> overrides.cell(cell(defaults)) },
             cellGroup = { defaults -> overrides.cellGroup(cellGroup(defaults)) },
+            surface = { defaults -> overrides.surface(surface(defaults)) },
         )
 }

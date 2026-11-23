@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.label
+package io.github.chknkv.finik.ui.datadisplay.label
 
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable

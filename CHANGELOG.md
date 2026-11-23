@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `FinikSurface` wraps arbitrary Compose content with a customizable fill, outline, shape and padding. Use `FinikComponentStyles.surface` to customize a subtree.
+
 ## [0.2.0]
 
 ### Added
@@ -19,11 +23,6 @@
 - `FinikTheme` follows the system appearance by default. Set `darkTheme` to `true` or `false` to force dark or light mode. Nested themes inherit the parent mode and any tokens they do not override.
 - `FinikTheme` provides default press, focus, and hover feedback for Compose Foundation controls through `LocalIndication`.
 - On Android, the root theme adjusts system bar icon contrast. Set `applySystemBarsAppearance = false` if your app manages it. On iOS, the host controls the status bar.
-
-### Migrating from 0.1.0
-
-The JVM signature of `FinikTheme` has changed. Recompile your app and any modules that call it.
-Replace `FinikTheme(content)` with `FinikTheme(content = content)`. Calls using `FinikTheme { ... }` still work unchanged.
 
 ## [0.1.0]
 

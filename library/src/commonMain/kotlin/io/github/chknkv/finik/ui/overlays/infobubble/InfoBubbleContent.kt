@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.infobubble
+package io.github.chknkv.finik.ui.overlays.infobubble
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -38,7 +38,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig.Side
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleConfig.Side
 
 private const val ENTER_MILLIS = 180
 private const val EXIT_MILLIS = 120

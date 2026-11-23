@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.label
+package io.github.chknkv.finik.ui.datadisplay.label
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,9 +29,9 @@ import androidx.compose.ui.text.style.TextAlign
  * ```kotlin
  * import androidx.compose.runtime.Composable
  * import androidx.compose.ui.unit.dp
- * import io.github.chknkv.finik.ui.label.FinikLabel
- * import io.github.chknkv.finik.ui.label.FinikLabelConfig
- * import io.github.chknkv.finik.ui.label.FinikLabelDefaults
+ * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabel
+ * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelConfig
+ * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelDefaults
  *
  * @Composable
  * fun ReadyLabel() {

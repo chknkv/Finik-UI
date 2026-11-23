@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.infobubble
+package io.github.chknkv.finik.ui.overlays.infobubble
 
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -41,9 +41,9 @@ import androidx.lifecycle.compose.LifecycleEventEffect
  * import androidx.compose.runtime.setValue
  * import androidx.compose.ui.Modifier
  * import androidx.compose.ui.unit.dp
- * import io.github.chknkv.finik.ui.infobubble.FinikInfoBubble
- * import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig
- * import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleDefaults
+ * import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubble
+ * import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleConfig
+ * import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleDefaults
  *
  * @Composable
  * fun ExportHint() {

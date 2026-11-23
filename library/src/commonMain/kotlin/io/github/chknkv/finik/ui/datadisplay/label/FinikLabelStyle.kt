@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.label
+package io.github.chknkv.finik.ui.datadisplay.label
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
