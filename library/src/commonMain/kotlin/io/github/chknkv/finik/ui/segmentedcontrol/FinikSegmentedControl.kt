@@ -2,6 +2,8 @@ package io.github.chknkv.finik.ui.segmentedcontrol
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -16,6 +18,8 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,6 +27,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
+import kotlinx.coroutines.flow.flow
 
 /**
  * Shows a labeled row of equal-width options with exactly one selection. The caller owns
@@ -74,7 +79,7 @@ import androidx.compose.ui.text.style.TextOverflow
  * @param config Group label and options in display order.
  * @param selectedId ID of the current option. Update it together with the options if needed.
  * @param onSelectedChange Receives the ID of a different option when activated. Activating
- * the current option leaves it selected and does not invoke the callback or haptic feedback.
+ * the current option leaves it selected without a press overlay, callback or haptic feedback.
  * @param modifier Applied to the column containing the label and the row.
  * @param style Complete appearance, resolved from the nearest theme by default.
  * @throws IllegalArgumentException If [selectedId] is absent from the options.
@@ -119,6 +124,7 @@ fun FinikSegmentedControl(
                             .then(if (selected) Modifier.background(style.selectedBackgroundColor) else Modifier)
                             .selectable(
                                 selected = selected,
+                                interactionSource = rememberSegmentInteractions(selected),
                                 role = Role.RadioButton,
                                 onClick = {
                                     if (!selected) {
@@ -139,6 +145,34 @@ fun FinikSegmentedControl(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Keeps focus and hover feedback active when pressing the current option has no effect.
+ *
+ * @param selected Whether the option is already selected when a press starts.
+ */
+@Composable
+private fun rememberSegmentInteractions(selected: Boolean): MutableInteractionSource {
+    val isSelected = rememberUpdatedState(selected)
+    return remember {
+        val source = MutableInteractionSource()
+        object : MutableInteractionSource by source {
+            override val interactions = flow {
+                // Pair each end event with its press even if selection changes mid-gesture.
+                val ignored = mutableSetOf<PressInteraction.Press>()
+                source.interactions.collect { interaction ->
+                    val skip = when (interaction) {
+                        is PressInteraction.Press -> isSelected.value && ignored.add(interaction)
+                        is PressInteraction.Release -> ignored.remove(interaction.press)
+                        is PressInteraction.Cancel -> ignored.remove(interaction.press)
+                        else -> false
+                    }
+                    if (!skip) emit(interaction)
                 }
             }
         }

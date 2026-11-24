@@ -1,5 +1,6 @@
 package io.github.chknkv.finik.ui.theme
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -124,6 +125,7 @@ fun FinikTheme(
     }
 
     CompositionLocalProvider(
+        LocalIndication provides FinikIndication,
         LocalColorOverrides provides colorOverrides,
         LocalColorTokens provides resolvedColors,
         LocalSizeTokens provides remember(parentSizes, sizes) { parentSizes + sizes },

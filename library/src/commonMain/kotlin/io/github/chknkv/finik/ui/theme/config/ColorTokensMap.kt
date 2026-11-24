@@ -15,6 +15,9 @@ fun darkThemeTokensMap(): Map<ColorTokens, Color> = mapOf(
     ColorTokens.SurfaceInverse to Chalk100,
     ColorTokens.Divider to Ink700,
 
+    // Interaction
+    ColorTokens.PressedOverlay to Ink780,
+
     // Text
     ColorTokens.TextPrimary to Chalk100,
     ColorTokens.TextSecondary to Chalk300,
@@ -53,6 +56,9 @@ fun lightThemeTokensMap(): Map<ColorTokens, Color> = mapOf(
     ColorTokens.Surface to Paper1,
     ColorTokens.SurfaceInverse to Ink900,
     ColorTokens.Divider to Paper5,
+
+    // Interaction
+    ColorTokens.PressedOverlay to Shade12,
 
     // Text
     ColorTokens.TextPrimary to Ink900,

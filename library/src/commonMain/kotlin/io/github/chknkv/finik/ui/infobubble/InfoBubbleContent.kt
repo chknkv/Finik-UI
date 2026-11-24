@@ -136,8 +136,6 @@ internal fun InfoBubbleContent(
                 .clip(style.shape)
                 .background(style.backgroundColor)
                 .clickable(
-                    interactionSource = null,
-                    indication = null,
                     role = Role.Button,
                     onClickLabel = config.dismissActionLabel,
                     onClick = onDismiss,
