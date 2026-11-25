@@ -12,11 +12,12 @@ import io.github.chknkv.finik.ui.theme.FinikTheme
  * a palette color through [lightThemeTokensMap] or [darkThemeTokensMap]. Use these tokens in
  * UI code so colors update when the theme changes.
  */
-enum class ComponentColorsTokens {
+enum class ColorTokens {
 
     // Shared colors
     Background, // Background of screens and nested statistics tiles.
     Surface, // Raised surfaces such as question cards and language selection cards.
+    SurfaceInverse, // Contrasting surfaces behind inverse text, such as anchored hints.
     Divider, // Hairline row dividers and borders around icon buttons and cards.
 
     // Text
@@ -54,17 +55,19 @@ enum class ComponentColorsTokens {
  * import androidx.compose.foundation.layout.Box
  * import androidx.compose.runtime.Composable
  * import androidx.compose.ui.Modifier
- * import io.github.chknkv.finik.ui.theme.config.ComponentColorsTokens
+ * import io.github.chknkv.finik.ui.theme.config.ColorTokens
  * import io.github.chknkv.finik.ui.theme.config.getThemedColor
  *
  * @Composable
  * fun Panel(content: @Composable () -> Unit) {
- *     Box(modifier = Modifier.background(ComponentColorsTokens.Surface.getThemedColor())) {
+ *     Box(modifier = Modifier.background(ColorTokens.Surface.getThemedColor())) {
  *         content()
  *     }
  * }
  * ```
+ *
+ * @receiver Semantic color role to resolve in the nearest theme.
  */
 @Composable
 @ReadOnlyComposable
-fun ComponentColorsTokens.getThemedColor(): Color = FinikTheme.componentColorsTokens.getValue(this)
+fun ColorTokens.getThemedColor(): Color = FinikTheme.colors.getValue(this)

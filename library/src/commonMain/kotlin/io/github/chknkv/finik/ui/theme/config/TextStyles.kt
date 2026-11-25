@@ -63,19 +63,19 @@ enum class TextStyles {
  * Outside [FinikTheme], the accessor uses the default typography map so components can also
  * render in standalone previews.
  *
- * In an app that uses Material 3, pass the resolved style to `Text`.
- *
  * ```kotlin
- * import androidx.compose.material3.Text
+ * import androidx.compose.foundation.text.BasicText
  * import androidx.compose.runtime.Composable
  * import io.github.chknkv.finik.ui.theme.config.TextStyles
  * import io.github.chknkv.finik.ui.theme.config.getTextStyle
  *
  * @Composable
  * fun Message(text: String) {
- *     Text(text = text, style = TextStyles.Body.getTextStyle())
+ *     BasicText(text = text, style = TextStyles.Body.getTextStyle())
  * }
  * ```
+ *
+ * @receiver Typography role to resolve in the nearest theme.
  */
 @Composable
 @ReadOnlyComposable

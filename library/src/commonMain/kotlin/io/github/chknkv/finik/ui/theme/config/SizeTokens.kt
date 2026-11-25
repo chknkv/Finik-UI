@@ -6,7 +6,7 @@ package io.github.chknkv.finik.ui.theme.config
  * [sizeTokensMap] resolves each token to a value in `dp`. Use role-specific tokens where they
  * apply and the numbered spacing scale for general padding and gaps.
  */
-enum class ComponentSizeTokens {
+enum class SizeTokens {
 
     // Screen layout
     ScreenPaddingHorizontal, // Horizontal inset from the screen edge to its content.
@@ -42,9 +42,4 @@ enum class ComponentSizeTokens {
 
     // Strokes
     StrokeWidthThin, // Thin outline around controls and containers.
-
-    // FinikLabel
-    FinikLabelDotSize, // Diameter of the dot beside the label text.
-    FinikLabelDotOnlySize, // Diameter of a label rendered as a standalone dot.
-    FinikLabelCounterMinWidth, // Minimum text width in the counter variant.
 }
