@@ -42,6 +42,14 @@ mavenPublishing {
     configure(KotlinMultiplatform(javadocJar = JavadocJar.Empty()))
     coordinates(group.toString(), "finik-ui", version.toString())
 
+    providers.gradleProperty("finik.releaseVersion").orNull?.let { releaseVersion ->
+        require(releaseVersion == project.version.toString() && !releaseVersion.endsWith("-SNAPSHOT", ignoreCase = true)) {
+            "The release branch version ($releaseVersion) must match the library version ($version) and be a release."
+        }
+        publishToMavenCentral(automaticRelease = false)
+        signAllPublications()
+    }
+
     pom {
         name.set("Finik UI")
         description.set("An open-source, mobile-first design system for Compose Multiplatform, built for Android and iOS.")
