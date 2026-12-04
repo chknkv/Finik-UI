@@ -28,6 +28,26 @@ jobs:
           java-version: '21'
       - name: Assemble debug APK
         run: ./gradlew :androidApp:assembleDebug --console=plain
+      - name: Verify Maven artifacts on Linux
+        shell: bash
+        run: |
+          repo="$PWD/build/maven-linux-check"
+          ./gradlew :library:publishToMavenLocal --no-configuration-cache --console=plain \
+            "-Dmaven.repo.local=$repo"
+
+          artifact_dir="$repo/io/github/chknkv"
+          for artifact in \
+            finik-ui/0.1.0/finik-ui-0.1.0.jar \
+            finik-ui-android/0.1.0/finik-ui-android-0.1.0.aar \
+            finik-ui-iosarm64/0.1.0/finik-ui-iosarm64-0.1.0.klib \
+            finik-ui-iossimulatorarm64/0.1.0/finik-ui-iossimulatorarm64-0.1.0.klib
+          do
+            if [[ ! -s "$artifact_dir/$artifact" ]]; then
+              echo "::error::Missing artifact: $artifact"
+              exit 1
+            fi
+            echo "OK: $artifact"
+          done
 
   ios:
     name: iOS demo
