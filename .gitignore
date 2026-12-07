@@ -1,0 +1,195 @@
+### AI / Coding Agents ###
+
+# OpenAI Codex / ChatGPT
+AGENTS.md
+AGENTS.override.md
+.codex/
+.agents/
+.skills/
+
+# Claude Code
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Cursor
+.cursor/
+.cursorrules
+.cursorignore
+.cursorindexingignore
+
+# Gemini
+GEMINI.md
+.gemini/
+.geminiignore
+
+# Windsurf
+.windsurf/
+.windsurfrules
+
+# GitHub Copilot
+**/.github/copilot-instructions.md
+**/.github/instructions/
+**/.github/prompts/
+**/.github/agents/
+**/.github/skills/
+
+# Other AI tools
+.aider*
+.continue/
+.roo/
+.roorules*
+.clinerules
+.augment/
+.augmentignore
+.ai/
+.aiassistant/
+.opencode/
+opencode.local.json
+
+# MCP local configuration
+.mcp.json
+.mcp/
+mcp.local.json
+
+
+### General ###
+
+.gradle/
+.kotlin/
+local.properties
+build/
+*.db
+*.log
+.cache/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Local copy of the retired Wizard example
+/.wizard-template/
+
+
+### Secrets / Credentials ###
+
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+
+.netrc
+credentials.json
+secrets.properties
+signing.properties
+keystore.properties
+key.properties
+
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.key
+*.pem
+*.gpg
+*.asc
+
+
+### VS Code ###
+
+.vscode/
+
+
+### Android Studio / IntelliJ IDEA ###
+
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+
+### Gradle ###
+
+gradle-app.setting
+.gradletasknamecache
+!gradle-wrapper.jar
+
+
+### Kotlin / Compose Multiplatform ###
+
+kotlin-js-store/
+.kotlin-native/
+.konan/
+
+
+### iOS / Xcode ###
+
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad
+*.xccheckout
+*.xcscmblueprint
+
+# Xcode build artifacts
+DerivedData/
+*.xcarchive
+*.xcresult
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Local configuration
+Secrets.xcconfig
+Local.xcconfig
+*.local.xcconfig
+
+# Apple signing
+*.mobileprovision
+*.provisionprofile
+*.cer
+
+# Swift Package Manager
+.build/
+
+
+### Android ###
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+
+# Android NDK
+obj/
+.externalNativeBuild/
+.cxx/
+
+# Android generated artifacts
+captures/
+.navigation/
+
+
+### Mac OS ###
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+
+### Windows ###
+
+Thumbs.db
+Desktop.ini
