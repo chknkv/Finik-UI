@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.chknkv"
-version = "0.1.0-SNAPSHOT"
+version = "0.1.0"
 
 kotlin {
     android {
