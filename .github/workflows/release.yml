@@ -1,0 +1,44 @@
+name: Prepare Maven Central release
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    name: Upload to Central Portal
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (startsWith(github.event.pull_request.head.ref, 'release_') ||
+      startsWith(github.event.pull_request.head.ref, 'hotfix/release_'))
+    runs-on: xcode-27
+    environment: maven-central
+    concurrency:
+      group: maven-central
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: zulu
+          java-version: '21'
+      - name: Sign and upload the release
+        env:
+          RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
+        run: |
+          release_branch="${RELEASE_BRANCH#hotfix/}"
+          release_version="${release_branch#release_}"
+          ./gradlew :library:publishToMavenCentral --no-configuration-cache --console=plain \
+            "-Pfinik.releaseVersion=$release_version"
