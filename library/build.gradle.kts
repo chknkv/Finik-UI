@@ -35,6 +35,9 @@ kotlin {
             api(libs.compose.ui)
             implementation(libs.compose.foundation)
         }
+        androidMain.dependencies {
+            implementation(libs.androidx.core)
+        }
     }
 }
 
