@@ -1,21 +1,80 @@
 name: Prepare Maven Central release
 
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches: [develop]
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Merged release pull request number
+        required: true
+        type: string
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
+  resolve:
+    name: Resolve release commit
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-24.04
+    outputs:
+      sha: ${{ steps.release.outputs.sha }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - name: Find the merged release pull request
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_PR: ${{ inputs.pull_request }}
+        run: |
+          expected_sha="$GITHUB_SHA"
+          if [[ -n "$RELEASE_PR" ]]; then
+            if [[ ! "$RELEASE_PR" =~ ^[1-9][0-9]*$ ]]; then
+              echo '::error::Enter a positive pull request number.'
+              exit 1
+            fi
+            candidates="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$RELEASE_PR" | jq '[.]')"
+            expected_sha=''
+          else
+            candidates="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls?per_page=100" | jq 'add')"
+          fi
+
+          release="$(jq -r --arg repo "$GITHUB_REPOSITORY" --arg sha "$expected_sha" '
+            map(select(.merged_at != null and .merge_commit_sha != null
+              and .base.repo.full_name == $repo and .base.ref == "develop"
+              and .head.repo.full_name == $repo
+              and (.head.ref | test("^(hotfix/)?release_.+"))
+              and ($sha == "" or .merge_commit_sha == $sha)))
+            | first // empty | [.merge_commit_sha, .head.ref] | @tsv
+          ' <<< "$candidates")"
+          if [[ -z "$release" ]]; then
+            if [[ -n "$RELEASE_PR" ]]; then
+              echo '::error::Use a release or hotfix pull request merged into develop from this repository.'
+              exit 1
+            fi
+            echo 'This commit does not merge a release pull request.'
+            exit 0
+          fi
+
+          IFS=$'\t' read -r release_sha release_branch <<< "$release"
+          if [[ -n "$RELEASE_PR" ]]; then
+            merge_base="$(gh api "repos/$GITHUB_REPOSITORY/compare/$release_sha...$GITHUB_SHA" --jq '.merge_base_commit.sha')"
+            if [[ "$merge_base" != "$release_sha" ]]; then
+              echo '::error::The release commit must be in the history of develop.'
+              exit 1
+            fi
+          fi
+
+          release_branch="${release_branch#hotfix/}"
+          printf 'sha=%s\nversion=%s\n' "$release_sha" "${release_branch#release_}" >> "$GITHUB_OUTPUT"
+
   upload:
     name: Upload to Central Portal
-    if: >-
-      github.event.pull_request.merged == true &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      (startsWith(github.event.pull_request.head.ref, 'release_') ||
-      startsWith(github.event.pull_request.head.ref, 'hotfix/release_'))
+    needs: resolve
+    if: needs.resolve.outputs.sha != ''
     runs-on: xcode-27
     environment: maven-central
     concurrency:
@@ -24,7 +83,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          ref: ${{ needs.resolve.outputs.sha }}
           persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -32,13 +91,11 @@ jobs:
           java-version: '21'
       - name: Sign and upload the release
         env:
-          RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          RELEASE_VERSION: ${{ needs.resolve.outputs.version }}
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
         run: |
-          release_branch="${RELEASE_BRANCH#hotfix/}"
-          release_version="${release_branch#release_}"
           ./gradlew :library:publishToMavenCentral --no-configuration-cache --console=plain \
-            "-Pfinik.releaseVersion=$release_version"
+            "-Pfinik.releaseVersion=$RELEASE_VERSION"
