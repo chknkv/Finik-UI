@@ -75,7 +75,7 @@ jobs:
     name: Upload to Central Portal
     needs: resolve
     if: needs.resolve.outputs.sha != ''
-    runs-on: xcode-27
+    runs-on: ubuntu-24.04
     environment: maven-central
     concurrency:
       group: maven-central
