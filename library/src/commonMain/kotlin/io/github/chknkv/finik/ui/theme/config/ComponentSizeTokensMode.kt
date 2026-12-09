@@ -20,6 +20,22 @@ fun sizeTokensMap(): Map<ComponentSizeTokens, Dp> = mapOf(
 
 /**
  * Returns this token's size. This is the primary way to resolve a `Dp` value in UI code.
+ *
+ * ```kotlin
+ * import androidx.compose.foundation.layout.Column
+ * import androidx.compose.foundation.layout.padding
+ * import androidx.compose.runtime.Composable
+ * import androidx.compose.ui.Modifier
+ * import io.github.chknkv.finik.ui.theme.config.ComponentSizeTokens
+ * import io.github.chknkv.finik.ui.theme.config.getSize
+ *
+ * @Composable
+ * fun ScreenContent(content: @Composable () -> Unit) {
+ *     Column(modifier = Modifier.padding(horizontal = ComponentSizeTokens.ScreenPaddingHorizontal.getSize())) {
+ *         content()
+ *     }
+ * }
+ * ```
  */
 @Composable
 @ReadOnlyComposable

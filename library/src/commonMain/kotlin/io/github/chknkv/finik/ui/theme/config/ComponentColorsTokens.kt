@@ -23,6 +23,22 @@ enum class ComponentColorsTokens {
 /**
  * Returns this token's color for the active theme. This is the primary way to resolve a color
  * token in UI code.
+ *
+ * ```kotlin
+ * import androidx.compose.foundation.background
+ * import androidx.compose.foundation.layout.Box
+ * import androidx.compose.runtime.Composable
+ * import androidx.compose.ui.Modifier
+ * import io.github.chknkv.finik.ui.theme.config.ComponentColorsTokens
+ * import io.github.chknkv.finik.ui.theme.config.getThemedColor
+ *
+ * @Composable
+ * fun Panel(content: @Composable () -> Unit) {
+ *     Box(modifier = Modifier.background(ComponentColorsTokens.Surface.getThemedColor())) {
+ *         content()
+ *     }
+ * }
+ * ```
  */
 @Composable
 @ReadOnlyComposable

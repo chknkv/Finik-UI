@@ -9,14 +9,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,6 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.chknkv.finik.demo.session.AppSession
@@ -37,7 +41,9 @@ import io.github.chknkv.finik.ui.Ink900
 import io.github.chknkv.finik.ui.theme.FinikTheme
 import io.github.chknkv.finik.ui.theme.config.ComponentColorsTokens
 import io.github.chknkv.finik.ui.theme.config.ComponentSizeTokens
+import io.github.chknkv.finik.ui.theme.config.TextStyles
 import io.github.chknkv.finik.ui.theme.config.getSize
+import io.github.chknkv.finik.ui.theme.config.getTextStyle
 import io.github.chknkv.finik.ui.theme.config.getThemedColor
 
 /** Hosts the Catalog and applies the saved appearance preference. */
@@ -48,20 +54,62 @@ fun FinikApp() {
     val isDark = darkTheme ?: isSystemInDarkTheme()
 
     FinikTheme(darkTheme = darkTheme) {
-        Box(
+        val contentColor = if (isDark) Chalk100 else Ink900
+        val dividerColor = ComponentColorsTokens.Divider.getThemedColor()
+        val sectionGap = ComponentSizeTokens.ScreenSectionGap.getSize()
+
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .background(ComponentColorsTokens.Background.getThemedColor())
                 .safeDrawingPadding()
-                .padding(horizontal = ComponentSizeTokens.ScreenPaddingHorizontal.getSize()),
-            contentAlignment = Alignment.Center,
+                .padding(horizontal = ComponentSizeTokens.ScreenPaddingHorizontal.getSize())
+                .padding(top = sectionGap),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(sectionGap),
         ) {
             ThemePicker(
                 selectedTheme = appTheme,
-                contentColor = if (isDark) Chalk100 else Ink900,
+                contentColor = contentColor,
                 onThemeSelected = AppSession::setTheme,
             )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .widthIn(max = 480.dp)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = sectionGap),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                TextStyles.entries.forEachIndexed { index, token ->
+                    if (index > 0) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(dividerColor),
+                        )
+                    }
+                    TextStyleSamples(token = token, contentColor = contentColor)
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun TextStyleSamples(token: TextStyles, contentColor: Color) {
+    val style = token.getTextStyle().copy(color = contentColor)
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        BasicText(text = token.name, style = style)
+        BasicText(text = SHORT_LOREM_IPSUM, style = style)
+        BasicText(text = MEDIUM_LOREM_IPSUM, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BasicText(text = LONG_LOREM_IPSUM, style = style, maxLines = 5, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -127,3 +175,20 @@ internal fun AppTheme.toDarkThemeFlag(): Boolean? = when (this) {
     AppTheme.LIGHT -> false
     AppTheme.DARK -> true
 }
+
+private const val SHORT_LOREM_IPSUM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+
+private const val MEDIUM_LOREM_IPSUM = SHORT_LOREM_IPSUM +
+    " Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." +
+    " Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+
+private const val LONG_LOREM_IPSUM = MEDIUM_LOREM_IPSUM +
+    " Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." +
+    " Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." +
+    " Curabitur pretium tincidunt lacus, non posuere ipsum facilisis sit amet." +
+    " Praesent blandit ligula vel sem finibus, in feugiat magna scelerisque." +
+    " Donec efficitur ligula sed neque facilisis, vitae malesuada velit interdum." +
+    " Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae." +
+    " Aenean dictum augue at est aliquam, eget congue turpis sodales." +
+    " Phasellus nec nisl quis enim consequat dignissim, eget porta magna faucibus." +
+    " Integer vulputate dui ac quam bibendum, vel posuere lectus pellentesque."
