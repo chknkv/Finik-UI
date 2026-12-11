@@ -5,14 +5,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import io.github.chknkv.finik.ui.theme.config.ComponentColorsTokens
-import io.github.chknkv.finik.ui.theme.config.ComponentSizeTokens
+import io.github.chknkv.finik.ui.theme.config.ColorTokens
+import io.github.chknkv.finik.ui.theme.config.SizeTokens
 import io.github.chknkv.finik.ui.theme.config.TextStyles
 import io.github.chknkv.finik.ui.theme.config.darkThemeTokensMap
 import io.github.chknkv.finik.ui.theme.config.getSize
@@ -21,10 +22,11 @@ import io.github.chknkv.finik.ui.theme.config.getThemedColor
 import io.github.chknkv.finik.ui.theme.config.lightThemeTokensMap
 import io.github.chknkv.finik.ui.theme.config.sizeTokensMap
 import io.github.chknkv.finik.ui.theme.config.textStylesMap
+import io.github.chknkv.finik.ui.theme.systembars.SystemBarsAppearance
 
 /**
- * Provides design system tokens to an app's Compose hierarchy and optionally updates the
- * system bar icon contrast. Wrap the app's root content in this composable.
+ * Provides design system tokens and component styles to [content]. Wrap the app's root
+ * content in this composable to follow the system appearance by default.
  *
  * ```kotlin
  * import androidx.compose.foundation.background
@@ -34,19 +36,19 @@ import io.github.chknkv.finik.ui.theme.config.textStylesMap
  * import androidx.compose.runtime.Composable
  * import androidx.compose.ui.Modifier
  * import io.github.chknkv.finik.ui.theme.FinikTheme
- * import io.github.chknkv.finik.ui.theme.config.ComponentColorsTokens
- * import io.github.chknkv.finik.ui.theme.config.ComponentSizeTokens
+ * import io.github.chknkv.finik.ui.theme.config.ColorTokens
+ * import io.github.chknkv.finik.ui.theme.config.SizeTokens
  * import io.github.chknkv.finik.ui.theme.config.getSize
  * import io.github.chknkv.finik.ui.theme.config.getThemedColor
  *
  * @Composable
  * fun App(content: @Composable () -> Unit) {
- *     FinikTheme(darkTheme = null) {
+ *     FinikTheme {
  *         Box(
  *             modifier = Modifier
  *                 .fillMaxSize()
- *                 .background(ComponentColorsTokens.Background.getThemedColor())
- *                 .padding(horizontal = ComponentSizeTokens.ScreenPaddingHorizontal.getSize()),
+ *                 .background(ColorTokens.Background.getThemedColor())
+ *                 .padding(horizontal = SizeTokens.ScreenPaddingHorizontal.getSize()),
  *         ) {
  *             content()
  *         }
@@ -54,30 +56,82 @@ import io.github.chknkv.finik.ui.theme.config.textStylesMap
  * }
  * ```
  *
- * @param darkTheme Pass `true` for the dark theme or `false` for the light theme. The default
- * `null` follows the system theme.
- * @param applySystemBarsAppearance Whether to update system bar icon contrast. Set it to `false`
- * when a screen or the platform host manages the bars.
- * @param content The component hierarchy to which the theme applies.
+ * Override individual tokens or component styles for a subtree by nesting another theme.
+ * Omitted entries inherit from the parent. Supply new maps when changing values.
+ * Component styles customize the resolved tokens. An explicit instance style takes precedence.
+ *
+ * ```kotlin
+ * import androidx.compose.runtime.Composable
+ * import androidx.compose.ui.unit.dp
+ * import io.github.chknkv.finik.ui.label.FinikLabel
+ * import io.github.chknkv.finik.ui.label.FinikLabelConfig
+ * import io.github.chknkv.finik.ui.label.FinikLabelDefaults
+ * import io.github.chknkv.finik.ui.theme.FinikComponentStyles
+ * import io.github.chknkv.finik.ui.theme.FinikTheme
+ * import io.github.chknkv.finik.ui.theme.config.SizeTokens
+ *
+ * @Composable
+ * fun StatusLabels() {
+ *     FinikTheme(
+ *         sizes = mapOf(SizeTokens.Spacing9 to 12.dp),
+ *         components = FinikComponentStyles(label = { it.copy(verticalPadding = 6.dp) }),
+ *     ) {
+ *         val config = FinikLabelConfig(text = "Ready")
+ *         FinikLabel(
+ *             config = config,
+ *             style = FinikLabelDefaults.style(config.tone).copy(horizontalPadding = 16.dp),
+ *         )
+ *     }
+ * }
+ * ```
+ *
+ * @param darkTheme Pass `true` for dark or `false` for light. A null value inherits the
+ * parent mode or follows the system at the root.
+ * @param applySystemBarsAppearance Whether to update system bar icon contrast. Defaults to
+ * enabled at the root and disabled in nested themes.
+ * @param colors Color token overrides for both modes. Omitted tokens keep inherited overrides
+ * or use the palette for the selected mode.
+ * @param sizes Size token overrides for this subtree, including spacing and stroke widths.
+ * @param textStyles Complete text styles to substitute for the specified typography roles.
+ * @param components Component style transforms applied after the parent theme's transforms.
+ * A null value keeps all inherited customizations.
+ * @param content Compose hierarchy that receives the resulting theme.
  */
 @Composable
 fun FinikTheme(
     darkTheme: Boolean? = null,
-    applySystemBarsAppearance: Boolean = true,
+    applySystemBarsAppearance: Boolean = LocalIsDarkTheme.current == null,
+    colors: Map<ColorTokens, Color> = emptyMap(),
+    sizes: Map<SizeTokens, Dp> = emptyMap(),
+    textStyles: Map<TextStyles, TextStyle> = emptyMap(),
+    components: FinikComponentStyles? = null,
     content: @Composable () -> Unit,
 ) {
-    val isDark = darkTheme ?: isSystemInDarkTheme()
+    val isDark = darkTheme ?: LocalIsDarkTheme.current ?: isSystemInDarkTheme()
     if (applySystemBarsAppearance) {
         SystemBarsAppearance(isDark = isDark)
     }
 
-    CompositionLocalProvider(
-        LocalComponentColorsTokens provides getColorsThemeTokens(isDark),
-        LocalTextStyles provides textStylesMap(),
-        LocalIsDarkTheme provides isDark,
-    ) {
-        content()
+    // Keep explicit colors separate so a nested mode change can replace the base palette.
+    val parentColors = LocalColorOverrides.current
+    val colorOverrides = remember(parentColors, colors) { parentColors + colors }
+    val resolvedColors = remember(isDark, colorOverrides) { getColorsThemeTokens(isDark) + colorOverrides }
+    val parentSizes = FinikTheme.sizes
+    val parentTextStyles = FinikTheme.textStyles
+    val parentComponents = FinikTheme.components
+    val resolvedComponents = remember(parentComponents, components) {
+        if (components == null) parentComponents else parentComponents.merge(components)
     }
+
+    CompositionLocalProvider(
+        LocalColorOverrides provides colorOverrides,
+        LocalColorTokens provides resolvedColors,
+        LocalSizeTokens provides remember(parentSizes, sizes) { parentSizes + sizes },
+        LocalTextStyles provides remember(parentTextStyles, textStyles) { parentTextStyles + textStyles },
+        LocalComponentStyles provides resolvedComponents,
+        LocalIsDarkTheme provides isDark,
+        content = content,
+    )
 }
 
 /**
@@ -89,17 +143,23 @@ fun FinikTheme(
  */
 object FinikTheme {
 
-    /** Maps semantic color tokens to colors for the active theme. */
-    val componentColorsTokens: Map<ComponentColorsTokens, Color>
+    /** Component customizations applied to the defaults resolved in the current theme. */
+    val components: FinikComponentStyles
         @Composable
         @ReadOnlyComposable
-        get() = LocalComponentColorsTokens.current
+        get() = LocalComponentStyles.current
+
+    /** Maps semantic color tokens to colors for the active theme. */
+    val colors: Map<ColorTokens, Color>
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalColorTokens.current
 
     /** Maps semantic size tokens to values on the shared size scale. */
-    val componentSizeTokens: Map<ComponentSizeTokens, Dp>
+    val sizes: Map<SizeTokens, Dp>
         @Composable
         @ReadOnlyComposable
-        get() = LocalComponentSizeTokens.current
+        get() = LocalSizeTokens.current
 
     /** Maps semantic text style tokens to styles on the active typography scale. */
     val textStyles: Map<TextStyles, TextStyle>
@@ -109,17 +169,29 @@ object FinikTheme {
 }
 
 /**
+ * Supplies the component style transforms inherited by this subtree. Nested themes apply
+ * their transforms after the parent's. The default leaves each component's style unchanged.
+ */
+private val LocalComponentStyles = staticCompositionLocalOf { FinikComponentStyles() }
+
+/**
+ * Stores only colors explicitly overridden by this theme and its ancestors. A nested theme
+ * can switch palettes while retaining these colors and resolving all other roles anew.
+ */
+private val LocalColorOverrides = staticCompositionLocalOf { emptyMap<ColorTokens, Color>() }
+
+/**
  * Supplies the active color map to descendants of [FinikTheme], with light colors as the fallback.
  * A static local invalidates the entire provided subtree when the theme changes.
  */
-internal val LocalComponentColorsTokens: ProvidableCompositionLocal<Map<ComponentColorsTokens, Color>> =
+internal val LocalColorTokens: ProvidableCompositionLocal<Map<ColorTokens, Color>> =
     staticCompositionLocalOf { lightThemeTokensMap() }
 
 /**
  * Supplies the size scale shared by both themes through a static local. Consumers can access
- * it through [getSize] and [FinikTheme.componentSizeTokens].
+ * it through [getSize] and [FinikTheme.sizes].
  */
-internal val LocalComponentSizeTokens: ProvidableCompositionLocal<Map<ComponentSizeTokens, Dp>> =
+internal val LocalSizeTokens: ProvidableCompositionLocal<Map<SizeTokens, Dp>> =
     staticCompositionLocalOf { sizeTokensMap() }
 
 /**
@@ -131,21 +203,25 @@ internal val LocalTextStyles: ProvidableCompositionLocal<Map<TextStyles, TextSty
     staticCompositionLocalOf { textStylesMap() }
 
 /**
- * Exposes the resolved dark theme flag to library components, including those that open a separate
- * window over the host Activity and need to match its system bar icon contrast. The flag includes
- * explicit [FinikTheme] overrides that a direct system theme lookup would miss.
+ * A nested theme inherits the resolved appearance. Null identifies the root, which follows
+ * the system and manages the system bars by default.
  */
-internal val LocalIsDarkTheme: ProvidableCompositionLocal<Boolean> =
-    staticCompositionLocalOf { false }
+private val LocalIsDarkTheme = staticCompositionLocalOf<Boolean?> { null }
 
-/** Returns the color token map for the selected theme. */
-private fun getColorsThemeTokens(isDarkTheme: Boolean): Map<ComponentColorsTokens, Color> =
+/**
+ * Returns the base palette before applying any theme overrides.
+ *
+ * @param isDarkTheme Selects the dark palette when true and the light palette otherwise.
+ */
+private fun getColorsThemeTokens(isDarkTheme: Boolean): Map<ColorTokens, Color> =
     if (isDarkTheme) darkThemeTokensMap() else lightThemeTokensMap()
 
 /**
  * Reads the current color map from a modifier node outside a composable scope. This lets nodes
  * resolve theme colors in code such as `DrawModifierNode.draw()`, where [getThemedColor] is
  * unavailable.
+ *
+ * @receiver Attached modifier node whose composition provides the color tokens.
  */
-internal fun CompositionLocalConsumerModifierNode.currentComponentColorsTokens(): Map<ComponentColorsTokens, Color> =
-    currentValueOf(LocalComponentColorsTokens)
+internal fun CompositionLocalConsumerModifierNode.currentColorTokens(): Map<ColorTokens, Color> =
+    currentValueOf(LocalColorTokens)

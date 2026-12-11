@@ -2,6 +2,7 @@ package io.github.chknkv.finik.demo
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,11 +40,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.chknkv.finik.demo.session.AppSession
 import io.github.chknkv.finik.demo.session.AppTheme
+import io.github.chknkv.finik.ui.infobubble.FinikInfoBubble
+import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig
+import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig.Align
+import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig.Side
+import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleDefaults
 import io.github.chknkv.finik.ui.label.FinikLabel
 import io.github.chknkv.finik.ui.label.FinikLabelConfig
+import io.github.chknkv.finik.ui.label.FinikLabelDefaults
+import io.github.chknkv.finik.ui.theme.FinikComponentStyles
 import io.github.chknkv.finik.ui.theme.FinikTheme
-import io.github.chknkv.finik.ui.theme.config.ComponentColorsTokens
-import io.github.chknkv.finik.ui.theme.config.ComponentSizeTokens
+import io.github.chknkv.finik.ui.theme.config.ColorTokens
+import io.github.chknkv.finik.ui.theme.config.SizeTokens
 import io.github.chknkv.finik.ui.theme.config.TextStyles
 import io.github.chknkv.finik.ui.theme.config.getSize
 import io.github.chknkv.finik.ui.theme.config.getTextStyle
@@ -52,15 +63,15 @@ fun FinikApp() {
     val appTheme by AppSession.theme.collectAsState()
 
     FinikTheme(darkTheme = appTheme.toDarkThemeFlag()) {
-        val contentColor = ComponentColorsTokens.TextPrimary.getThemedColor()
-        val sectionGap = ComponentSizeTokens.ScreenSectionGap.getSize()
+        val contentColor = ColorTokens.TextPrimary.getThemedColor()
+        val sectionGap = SizeTokens.ScreenSectionGap.getSize()
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(ComponentColorsTokens.Background.getThemedColor())
+                .background(ColorTokens.Background.getThemedColor())
                 .safeDrawingPadding()
-                .padding(horizontal = ComponentSizeTokens.ScreenPaddingHorizontal.getSize())
+                .padding(horizontal = SizeTokens.ScreenPaddingHorizontal.getSize())
                 .padding(top = sectionGap),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(sectionGap),
@@ -70,7 +81,7 @@ fun FinikApp() {
                 contentColor = contentColor,
                 onThemeSelected = AppSession::setTheme,
             )
-            LabelGallery(
+            ComponentGallery(
                 modifier = Modifier
                     .weight(1f)
                     .widthIn(max = 480.dp)
@@ -83,17 +94,19 @@ fun FinikApp() {
 }
 
 @Composable
-private fun LabelGallery(modifier: Modifier = Modifier) {
-    val primaryColor = ComponentColorsTokens.TextPrimary.getThemedColor()
-    val secondaryColor = ComponentColorsTokens.TextSecondary.getThemedColor()
+private fun ComponentGallery(modifier: Modifier = Modifier) {
+    val primaryColor = ColorTokens.TextPrimary.getThemedColor()
+    val secondaryColor = ColorTokens.TextSecondary.getThemedColor()
     val sectionTitle = TextStyles.Title.getTextStyle().copy(color = primaryColor)
     val caption = TextStyles.Label.getTextStyle().copy(color = secondaryColor)
-    val sampleGap = ComponentSizeTokens.Spacing8.getSize()
+    val sampleGap = SizeTokens.Spacing8.getSize()
 
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(ComponentSizeTokens.Spacing24.getSize()),
+        verticalArrangement = Arrangement.spacedBy(SizeTokens.Spacing24.getSize()),
     ) {
+        InfoBubbleSamples()
+
         BasicText(
             text = "FinikLabel",
             modifier = Modifier.semantics { heading() },
@@ -134,6 +147,149 @@ private fun LabelGallery(modifier: Modifier = Modifier) {
                 }
             }
         }
+
+        Column(verticalArrangement = Arrangement.spacedBy(sampleGap)) {
+            BasicText(
+                text = "Style overrides",
+                modifier = Modifier.semantics { heading() },
+                style = sectionTitle,
+            )
+            LabelStyleSamples()
+        }
+    }
+}
+
+/** Keeps one active hint while letting outside taps open a different sample. */
+@Composable
+private fun InfoBubbleSamples() {
+    var active by remember { mutableStateOf<String?>(null) }
+    val gap = SizeTokens.Spacing8.getSize()
+    val rowGap = SizeTokens.Spacing24.getSize()
+    Column(verticalArrangement = Arrangement.spacedBy(rowGap)) {
+        BasicText(
+            text = "FinikInfoBubble",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Headline1.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+            FinikInfoBubble(
+                config = FinikInfoBubbleConfig(
+                    title = "Export unavailable",
+                    subtitle = "Select at least one file to export.",
+                    dismissActionLabel = "Close hint",
+                    align = Align.START,
+                ),
+                visible = active == "Export",
+                onDismiss = { if (active == "Export") active = null },
+                modifier = Modifier.weight(1f),
+            ) {
+                BubbleTrigger("Export") { active = "Export" }
+            }
+            FinikTheme(
+                components = FinikComponentStyles(
+                    infoBubble = { it.copy(shape = RoundedCornerShape(SizeTokens.Spacing8.getSize())) },
+                ),
+            ) {
+                FinikInfoBubble(
+                    config = FinikInfoBubbleConfig(
+                        title = "Custom style",
+                        subtitle = "The theme sets the shape. This hint overrides its padding.",
+                        dismissActionLabel = "Close hint",
+                        align = Align.END,
+                    ),
+                    visible = active == "Custom",
+                    onDismiss = { if (active == "Custom") active = null },
+                    modifier = Modifier.weight(1f),
+                    style = FinikInfoBubbleDefaults.style().copy(horizontalPadding = SizeTokens.Spacing24.getSize()),
+                ) {
+                    BubbleTrigger("Custom style") { active = "Custom" }
+                }
+            }
+        }
+        BasicText(
+            text = "Preferred side",
+            style = TextStyles.Label.getTextStyle().copy(color = ColorTokens.TextSecondary.getThemedColor()),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+            // Keep horizontal anchors away from the edge they point toward.
+            listOf(Side.TOP, Side.RIGHT, Side.LEFT, Side.BOTTOM).forEach { side ->
+                val name = side.name.lowercase().replaceFirstChar { it.uppercase() }
+                FinikInfoBubble(
+                    config = FinikInfoBubbleConfig(
+                        title = "Hint",
+                        subtitle = "Tap to close",
+                        dismissActionLabel = "Close hint",
+                        side = side,
+                    ),
+                    visible = active == name,
+                    onDismiss = { if (active == name) active = null },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    BubbleTrigger(name) { active = name }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BubbleTrigger(text: String, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(SizeTokens.Spacing12.getSize())
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(ColorTokens.Surface.getThemedColor())
+            .border(SizeTokens.StrokeWidthThin.getSize(), ColorTokens.Divider.getThemedColor(), shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = SizeTokens.Spacing4.getSize(), vertical = SizeTokens.Spacing16.getSize()),
+        contentAlignment = Alignment.Center,
+    ) {
+        BasicText(
+            text = text,
+            style = TextStyles.ButtonSmall.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
+        )
+    }
+}
+
+@Composable
+private fun LabelStyleSamples() {
+    val label = FinikLabelConfig(text = "Default", tone = FinikLabelConfig.Tone.ACCENT, dot = true)
+    val gap = SizeTokens.Spacing8.getSize()
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(gap),
+        verticalArrangement = Arrangement.spacedBy(gap),
+    ) {
+        FinikLabel(config = label)
+        FinikTheme(
+            colors = mapOf(
+                ColorTokens.Accent to ColorTokens.Warning.getThemedColor(),
+                ColorTokens.AccentTint to ColorTokens.WarningTint.getThemedColor(),
+                ColorTokens.AccentForeground to ColorTokens.WarningForeground.getThemedColor(),
+            ),
+            sizes = mapOf(SizeTokens.Spacing9 to SizeTokens.Spacing12.getSize()),
+            textStyles = mapOf(TextStyles.StatusLabel to TextStyles.Label.getTextStyle()),
+        ) {
+            FinikLabel(config = label.copy(text = "Tokens"))
+            FinikTheme(
+                components = FinikComponentStyles(
+                    label = { style ->
+                        style.copy(
+                            shape = RoundedCornerShape(SizeTokens.Spacing4.getSize()),
+                            horizontalPadding = SizeTokens.Spacing16.getSize(),
+                        )
+                    },
+                ),
+            ) {
+                FinikLabel(config = label.copy(text = "Component"))
+                FinikLabel(
+                    config = label.copy(text = "Instance"),
+                    style = FinikLabelDefaults.style(label.tone).copy(
+                        horizontalPadding = SizeTokens.Spacing6.getSize(),
+                    ),
+                )
+            }
+        }
     }
 }
 
@@ -144,12 +300,12 @@ private fun ThemePicker(
     onThemeSelected: (AppTheme) -> Unit,
 ) {
     val shape = RoundedCornerShape(12.dp)
-    val surface = ComponentColorsTokens.Surface.getThemedColor()
-    val divider = ComponentColorsTokens.Divider.getThemedColor()
+    val surface = ColorTokens.Surface.getThemedColor()
+    val divider = ColorTokens.Divider.getThemedColor()
 
     Column(
         modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(ComponentSizeTokens.ScreenSectionGap.getSize()),
+        verticalArrangement = Arrangement.spacedBy(SizeTokens.ScreenSectionGap.getSize()),
     ) {
         BasicText(
             text = "Appearance",

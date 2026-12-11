@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.theme
+package io.github.chknkv.finik.ui.theme.systembars
 
 import android.app.Activity
 import android.content.ContextWrapper

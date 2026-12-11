@@ -1,16 +1,16 @@
 package io.github.chknkv.finik.ui.label
 
 import androidx.compose.runtime.Immutable
-import io.github.chknkv.finik.ui.theme.config.ComponentColorsTokens
 
 /**
  * Configures the content and appearance of a [FinikLabel].
  *
- * @param text The label text. Pass `null` to render a standalone dot in the selected [tone].
- * @param tone The color treatment for the fill, outline, text, and dot.
- * @param variant The container treatment when [text] is present.
- * @param dot Whether to display a dot before the text.
- * @param isCounter Whether to center the text and give it a minimum width.
+ * @property text Single-line label content. A null value displays only a dot, regardless of
+ * [variant], [dot], or [isCounter].
+ * @property tone Selects the default colors for the fill, outline, text, and dot.
+ * @property variant Chooses a tinted fill or an outline when [text] is present.
+ * @property dot Whether to show a dot before the text.
+ * @property isCounter Whether to center the text and reserve [FinikLabelStyle.counterMinWidth].
  */
 @Immutable
 data class FinikLabelConfig(
@@ -45,9 +45,3 @@ data class FinikLabelConfig(
         OUTLINE,
     }
 }
-
-internal data class LabelColors(
-    val indicator: ComponentColorsTokens,
-    val fill: ComponentColorsTokens,
-    val foreground: ComponentColorsTokens,
-)
