@@ -18,6 +18,31 @@ enum class ComponentColorsTokens {
     Background, // Background of screens and nested statistics tiles.
     Surface, // Raised surfaces such as question cards and language selection cards.
     Divider, // Hairline row dividers and borders around icon buttons and cards.
+
+    // Text
+    TextPrimary, // Headings, body text, and prominent values on standard surfaces.
+    TextSecondary, // Supporting text, descriptions, and secondary labels on standard surfaces.
+    TextTertiary, // Low-emphasis metadata and captions on standard surfaces.
+    TextPrimaryInverse, // Primary text on inverse surfaces.
+    TextSecondaryInverse, // Supporting text on inverse surfaces.
+
+    // Accent
+    Accent, // Accent indicators and outlines.
+    AccentTint, // Subtle fill for accented elements.
+    AccentForeground, // Accent text and icons.
+
+    // Warning
+    Warning, // Warning indicators and outlines.
+    WarningTint, // Subtle fill for warning elements.
+    WarningForeground, // Warning text and icons.
+
+    // Danger
+    Danger, // Danger indicators and outlines.
+    DangerTint, // Subtle fill for danger elements.
+    DangerForeground, // Danger text and icons.
+
+    // Neutral
+    NeutralTint, // Subtle fill for neutral elements.
 }
 
 /**

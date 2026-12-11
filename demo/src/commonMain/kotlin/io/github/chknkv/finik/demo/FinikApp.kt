@@ -2,14 +2,13 @@ package io.github.chknkv.finik.demo
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -28,16 +27,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.chknkv.finik.demo.session.AppSession
 import io.github.chknkv.finik.demo.session.AppTheme
-import io.github.chknkv.finik.ui.Chalk100
-import io.github.chknkv.finik.ui.Ink900
+import io.github.chknkv.finik.ui.label.FinikLabel
+import io.github.chknkv.finik.ui.label.FinikLabelConfig
 import io.github.chknkv.finik.ui.theme.FinikTheme
 import io.github.chknkv.finik.ui.theme.config.ComponentColorsTokens
 import io.github.chknkv.finik.ui.theme.config.ComponentSizeTokens
@@ -50,12 +50,9 @@ import io.github.chknkv.finik.ui.theme.config.getThemedColor
 @Composable
 fun FinikApp() {
     val appTheme by AppSession.theme.collectAsState()
-    val darkTheme = appTheme.toDarkThemeFlag()
-    val isDark = darkTheme ?: isSystemInDarkTheme()
 
-    FinikTheme(darkTheme = darkTheme) {
-        val contentColor = if (isDark) Chalk100 else Ink900
-        val dividerColor = ComponentColorsTokens.Divider.getThemedColor()
+    FinikTheme(darkTheme = appTheme.toDarkThemeFlag()) {
+        val contentColor = ComponentColorsTokens.TextPrimary.getThemedColor()
         val sectionGap = ComponentSizeTokens.ScreenSectionGap.getSize()
 
         Column(
@@ -73,43 +70,70 @@ fun FinikApp() {
                 contentColor = contentColor,
                 onThemeSelected = AppSession::setTheme,
             )
-            Column(
+            LabelGallery(
                 modifier = Modifier
                     .weight(1f)
                     .widthIn(max = 480.dp)
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = sectionGap),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                TextStyles.entries.forEachIndexed { index, token ->
-                    if (index > 0) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(1.dp)
-                                .background(dividerColor),
-                        )
-                    }
-                    TextStyleSamples(token = token, contentColor = contentColor)
-                }
-            }
+            )
         }
     }
 }
 
 @Composable
-private fun TextStyleSamples(token: TextStyles, contentColor: Color) {
-    val style = token.getTextStyle().copy(color = contentColor)
+private fun LabelGallery(modifier: Modifier = Modifier) {
+    val primaryColor = ComponentColorsTokens.TextPrimary.getThemedColor()
+    val secondaryColor = ComponentColorsTokens.TextSecondary.getThemedColor()
+    val sectionTitle = TextStyles.Title.getTextStyle().copy(color = primaryColor)
+    val caption = TextStyles.Label.getTextStyle().copy(color = secondaryColor)
+    val sampleGap = ComponentSizeTokens.Spacing8.getSize()
 
     Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(ComponentSizeTokens.Spacing24.getSize()),
     ) {
-        BasicText(text = token.name, style = style)
-        BasicText(text = SHORT_LOREM_IPSUM, style = style)
-        BasicText(text = MEDIUM_LOREM_IPSUM, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        BasicText(text = LONG_LOREM_IPSUM, style = style, maxLines = 5, overflow = TextOverflow.Ellipsis)
+        BasicText(
+            text = "FinikLabel",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Headline1.getTextStyle().copy(color = primaryColor),
+        )
+
+        FinikLabelConfig.Tone.entries.forEach { tone ->
+            Column(verticalArrangement = Arrangement.spacedBy(sampleGap)) {
+                BasicText(
+                    text = tone.name.lowercase().replaceFirstChar { it.uppercase() },
+                    modifier = Modifier.semantics { heading() },
+                    style = sectionTitle,
+                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(sampleGap),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    BasicText(text = "Dot only", style = caption)
+                    FinikLabel(config = FinikLabelConfig(tone = tone))
+                }
+
+                FinikLabelConfig.Variant.entries.forEach { variant ->
+                    BasicText(
+                        text = variant.name.lowercase().replaceFirstChar { it.uppercase() },
+                        style = caption,
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(sampleGap),
+                        verticalArrangement = Arrangement.spacedBy(sampleGap),
+                    ) {
+                        val label = FinikLabelConfig(text = "Label", tone = tone, variant = variant)
+                        val counter = label.copy(text = "12", isCounter = true)
+                        FinikLabel(config = label)
+                        FinikLabel(config = label.copy(dot = true))
+                        FinikLabel(config = counter)
+                        FinikLabel(config = counter.copy(dot = true))
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -175,20 +199,3 @@ internal fun AppTheme.toDarkThemeFlag(): Boolean? = when (this) {
     AppTheme.LIGHT -> false
     AppTheme.DARK -> true
 }
-
-private const val SHORT_LOREM_IPSUM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-
-private const val MEDIUM_LOREM_IPSUM = SHORT_LOREM_IPSUM +
-    " Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." +
-    " Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-
-private const val LONG_LOREM_IPSUM = MEDIUM_LOREM_IPSUM +
-    " Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." +
-    " Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." +
-    " Curabitur pretium tincidunt lacus, non posuere ipsum facilisis sit amet." +
-    " Praesent blandit ligula vel sem finibus, in feugiat magna scelerisque." +
-    " Donec efficitur ligula sed neque facilisis, vitae malesuada velit interdum." +
-    " Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae." +
-    " Aenean dictum augue at est aliquam, eget congue turpis sodales." +
-    " Phasellus nec nisl quis enim consequat dignissim, eget porta magna faucibus." +
-    " Integer vulputate dui ac quam bibendum, vel posuere lectus pellentesque."
