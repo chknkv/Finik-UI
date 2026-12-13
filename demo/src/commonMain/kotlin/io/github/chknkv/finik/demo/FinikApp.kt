@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -48,6 +49,10 @@ import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleDefaults
 import io.github.chknkv.finik.ui.label.FinikLabel
 import io.github.chknkv.finik.ui.label.FinikLabelConfig
 import io.github.chknkv.finik.ui.label.FinikLabelDefaults
+import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControl
+import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlConfig
+import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlConfig.Option
+import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlDefaults
 import io.github.chknkv.finik.ui.theme.FinikComponentStyles
 import io.github.chknkv.finik.ui.theme.FinikTheme
 import io.github.chknkv.finik.ui.theme.config.ColorTokens
@@ -105,6 +110,7 @@ private fun ComponentGallery(modifier: Modifier = Modifier) {
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(SizeTokens.Spacing24.getSize()),
     ) {
+        SegmentedControlSamples()
         InfoBubbleSamples()
 
         BasicText(
@@ -155,6 +161,65 @@ private fun ComponentGallery(modifier: Modifier = Modifier) {
                 style = sectionTitle,
             )
             LabelStyleSamples()
+        }
+    }
+}
+
+/** Demonstrates independent selections with default and nested style overrides. */
+@Composable
+private fun SegmentedControlSamples() {
+    var language by remember { mutableIntStateOf(1) }
+    var period by remember { mutableIntStateOf(7) }
+    val languages = remember {
+        FinikSegmentedControlConfig("Language", listOf(Option(1, "English"), Option(2, "Русский")))
+    }
+    val periods = remember {
+        FinikSegmentedControlConfig("Period", listOf(Option(1, "Day"), Option(7, "Week"), Option(30, "Month")))
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(SizeTokens.Spacing12.getSize())) {
+        BasicText(
+            text = "FinikSegmentedControl",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Headline1.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
+        )
+        FinikSegmentedControl(
+            config = languages,
+            selectedId = language,
+            onSelectedChange = { language = it },
+        )
+        BasicText(
+            text = "Style overrides",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Title.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
+        )
+        FinikTheme(
+            colors = mapOf(
+                ColorTokens.AccentTint to ColorTokens.WarningTint.getThemedColor(),
+                ColorTokens.AccentForeground to ColorTokens.WarningForeground.getThemedColor(),
+            ),
+            components = FinikComponentStyles(
+                segmentedControl = { it.copy(segmentInset = 3.dp) },
+            ),
+        ) {
+            FinikTheme(
+                components = FinikComponentStyles(
+                    segmentedControl = { style ->
+                        val radius = 16.dp
+                        style.copy(
+                            shape = RoundedCornerShape(radius),
+                            segmentShape = RoundedCornerShape(radius - style.segmentInset),
+                        )
+                    },
+                ),
+            ) {
+                FinikSegmentedControl(
+                    config = periods,
+                    selectedId = period,
+                    onSelectedChange = { period = it },
+                    style = FinikSegmentedControlDefaults.style().copy(minHeight = 48.dp),
+                )
+            }
         }
     }
 }
