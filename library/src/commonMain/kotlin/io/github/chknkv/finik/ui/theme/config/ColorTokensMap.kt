@@ -63,19 +63,19 @@ fun lightThemeTokensMap(): Map<ColorTokens, Color> = mapOf(
 
     // Accent
     ColorTokens.Accent to Green600,
-    ColorTokens.AccentTint to Green50,
+    ColorTokens.AccentTint to Green230,
     ColorTokens.AccentForeground to Green700,
 
     // Warning
     ColorTokens.Warning to Amber400,
-    ColorTokens.WarningTint to Amber50,
-    ColorTokens.WarningForeground to Amber700,
+    ColorTokens.WarningTint to Amber380,
+    ColorTokens.WarningForeground to Amber750,
 
     // Danger
     ColorTokens.Danger to Red600,
-    ColorTokens.DangerTint to Red50,
+    ColorTokens.DangerTint to Red90,
     ColorTokens.DangerForeground to Red700,
 
     // Neutral
-    ColorTokens.NeutralTint to Paper2,
+    ColorTokens.NeutralTint to Paper25,
 )
