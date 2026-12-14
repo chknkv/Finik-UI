@@ -31,6 +31,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -41,6 +45,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.chknkv.finik.demo.session.AppSession
 import io.github.chknkv.finik.demo.session.AppTheme
+import io.github.chknkv.finik.ui.cell.FinikCell
+import io.github.chknkv.finik.ui.cell.FinikCellConfig
+import io.github.chknkv.finik.ui.cell.FinikCellDefaults
+import io.github.chknkv.finik.ui.cellgroup.FinikCellGroup
+import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupConfig
+import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupConfig.Item
+import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupDefaults
 import io.github.chknkv.finik.ui.infobubble.FinikInfoBubble
 import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig
 import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig.Align
@@ -112,6 +123,8 @@ private fun ComponentGallery(modifier: Modifier = Modifier) {
     ) {
         SegmentedControlSamples()
         InfoBubbleSamples()
+        CellSamples()
+        CellGroupSamples()
 
         BasicText(
             text = "FinikLabel",
@@ -162,6 +175,125 @@ private fun ComponentGallery(modifier: Modifier = Modifier) {
             )
             LabelStyleSamples()
         }
+    }
+}
+
+/** Shows a static row, an action and a painter with its original colors. */
+@Composable
+private fun CellSamples() {
+    var expanded by remember { mutableStateOf(false) }
+    val bookmark = rememberVectorPainter(bookmarkIcon())
+    Column {
+        BasicText(
+            text = "FinikCell",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Headline1.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
+        )
+        FinikCell(config = FinikCellConfig(title = "Library"))
+        FinikCell(
+            config = FinikCellConfig(
+                title = "Bookmarks",
+                subtitle = if (expanded) "Design systems, Typography, Accessibility" else "3 saved articles",
+                icon = bookmark,
+                showChevron = true,
+            ),
+            onClick = { expanded = !expanded },
+        )
+        FinikCell(
+            config = FinikCellConfig(
+                title = "Original colors",
+                subtitle = "A larger icon with the same badge size",
+                icon = bookmark,
+                divider = false,
+            ),
+            style = FinikCellDefaults.style().copy(iconSize = 24.dp, iconTint = Color.Unspecified),
+        )
+    }
+}
+
+/** Shows independent row actions and the effect of nested themes on a single-row group. */
+@Composable
+private fun CellGroupSamples() {
+    var offline by remember { mutableStateOf(false) }
+    var notifications by remember { mutableStateOf(false) }
+    val saved = FinikCellConfig(
+        title = "Saved articles",
+        subtitle = if (offline) "Available offline" else "Online only",
+        icon = rememberVectorPainter(bookmarkIcon()),
+        divider = false,
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(SizeTokens.Spacing12.getSize())) {
+        BasicText(
+            text = "FinikCellGroup",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Headline1.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
+        )
+        FinikCellGroup(
+            config = FinikCellGroupConfig(
+                items = listOf(
+                    Item(1, saved, onClick = { offline = !offline }),
+                    Item(
+                        id = 2,
+                        config = FinikCellConfig(
+                            title = "Notifications",
+                            subtitle = if (notifications) "On" else "Off",
+                        ),
+                        onClick = { notifications = !notifications },
+                    ),
+                    Item(3, FinikCellConfig(title = "Version", subtitle = "1.0")),
+                ),
+            ),
+        )
+        BasicText(
+            text = "Style overrides",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Title.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
+        )
+        FinikTheme(
+            colors = mapOf(ColorTokens.NeutralTint to ColorTokens.AccentTint.getThemedColor()),
+            components = FinikComponentStyles(
+                cell = { it.copy(iconTint = ColorTokens.AccentForeground.getThemedColor()) },
+                cellGroup = { it.copy(outlineColor = ColorTokens.Accent.getThemedColor()) },
+            ),
+        ) {
+            FinikTheme(
+                components = FinikComponentStyles(
+                    cell = { it.copy(verticalPadding = SizeTokens.Spacing16.getSize()) },
+                    cellGroup = { it.copy(shape = RoundedCornerShape(12.dp)) },
+                ),
+            ) {
+                FinikCellGroup(
+                    config = FinikCellGroupConfig(items = listOf(Item(1, saved))),
+                    style = FinikCellGroupDefaults.style().copy(outlineWidth = 2.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Builds a two-tone sample image from the current palette. */
+@Composable
+private fun bookmarkIcon(): ImageVector {
+    val primary = ColorTokens.AccentForeground.getThemedColor()
+    val secondary = ColorTokens.WarningForeground.getThemedColor()
+    return remember(primary, secondary) {
+        ImageVector.Builder("Bookmark", 24.dp, 24.dp, 24f, 24f).apply {
+            path(fill = SolidColor(primary)) {
+                moveTo(5f, 2f)
+                lineTo(19f, 2f)
+                lineTo(19f, 22f)
+                lineTo(12f, 17f)
+                lineTo(5f, 22f)
+                close()
+            }
+            path(fill = SolidColor(secondary)) {
+                moveTo(5f, 2f)
+                lineTo(19f, 2f)
+                lineTo(19f, 7f)
+                lineTo(5f, 7f)
+                close()
+            }
+        }.build()
     }
 }
 

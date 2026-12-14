@@ -20,6 +20,9 @@ enum class ColorTokens {
     SurfaceInverse, // Contrasting surfaces behind inverse text, such as anchored hints.
     Divider, // Hairline row dividers and borders around icon buttons and cards.
 
+    // Interaction
+    PressedOverlay, // Translucent overlay while a clickable or selectable element is pressed.
+
     // Text
     TextPrimary, // Headings, body text, and prominent values on standard surfaces.
     TextSecondary, // Supporting text, descriptions, and secondary labels on standard surfaces.
