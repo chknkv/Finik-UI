@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FinikCatalog" parent="android:Theme.Material.NoActionBar">
+        <!-- Matches the dark Background token (Coal900) before Compose draws. -->
+        <item name="android:windowBackground">#FF1C1A18</item>
+    </style>
+</resources>

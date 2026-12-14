@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.chknkv"
-version = "0.1.0"
+version = "0.2.0"
 
 kotlin {
     android {
@@ -34,6 +34,9 @@ kotlin {
             api(libs.compose.runtime)
             api(libs.compose.ui)
             implementation(libs.compose.foundation)
+        }
+        androidMain.dependencies {
+            implementation(libs.androidx.core)
         }
     }
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FinikCatalog" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Matches the light Background token (Paper0) before Compose draws. -->
+        <item name="android:windowBackground">#FFF3F2F2</item>
+    </style>
+</resources>
