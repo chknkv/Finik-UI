@@ -2,6 +2,29 @@
 
 ## [Unreleased]
 
+## [0.2.0]
+
+### Added
+
+- `FinikLabel` displays a dot, text, or a counter in four tones, with tinted and outlined variants.
+- `FinikCell` displays a static or clickable row with an optional subtitle, leading icon, and RTL-aware chevron.
+- `FinikCellGroup` groups rows on a shared surface, preserves their identity by ID, and adds dividers only between rows.
+- `FinikInfoBubble` shows an animated hint next to an anchor and adjusts its position near window edges.
+- `FinikSegmentedControl` lets users select one of several equal-width options. Tapping the selected option again skips both `onSelectedChange` and haptic feedback.
+- 77 public design tokens cover 20 colors, 29 sizes, and 28 text styles. Read them with `getThemedColor()`, `getSize()`, and `getTextStyle()`. Override individual values through `FinikTheme` using `colors`, `sizes`, and `textStyles`.
+- `FinikComponentStyles` customizes component defaults for an entire app or a subtree. Pass an explicit `style` to override them for one instance.
+
+### Changed
+
+- `FinikTheme` follows the system appearance by default. Set `darkTheme` to `true` or `false` to force dark or light mode. Nested themes inherit the parent mode and any tokens they do not override.
+- `FinikTheme` provides default press, focus, and hover feedback for Compose Foundation controls through `LocalIndication`.
+- On Android, the root theme adjusts system bar icon contrast. Set `applySystemBarsAppearance = false` if your app manages it. On iOS, the host controls the status bar.
+
+### Migrating from 0.1.0
+
+The JVM signature of `FinikTheme` has changed. Recompile your app and any modules that call it.
+Replace `FinikTheme(content)` with `FinikTheme(content = content)`. Calls using `FinikTheme { ... }` still work unchanged.
+
 ## [0.1.0]
 
 - Initial Android and iOS library release with a minimal `FinikTheme` API.
