@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - develop
+      - 'release/*'
       - 'release_*'
       - 'hotfix/release_*'
 
