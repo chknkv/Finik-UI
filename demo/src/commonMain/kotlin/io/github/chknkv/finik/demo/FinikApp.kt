@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -45,25 +46,27 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.chknkv.finik.demo.session.AppSession
 import io.github.chknkv.finik.demo.session.AppTheme
-import io.github.chknkv.finik.ui.cell.FinikCell
-import io.github.chknkv.finik.ui.cell.FinikCellConfig
-import io.github.chknkv.finik.ui.cell.FinikCellDefaults
-import io.github.chknkv.finik.ui.cellgroup.FinikCellGroup
-import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupConfig
-import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupConfig.Item
-import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupDefaults
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubble
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig.Align
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig.Side
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleDefaults
-import io.github.chknkv.finik.ui.label.FinikLabel
-import io.github.chknkv.finik.ui.label.FinikLabelConfig
-import io.github.chknkv.finik.ui.label.FinikLabelDefaults
-import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControl
-import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlConfig
-import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlConfig.Option
-import io.github.chknkv.finik.ui.segmentedcontrol.FinikSegmentedControlDefaults
+import io.github.chknkv.finik.ui.cells.cell.FinikCell
+import io.github.chknkv.finik.ui.cells.cell.FinikCellConfig
+import io.github.chknkv.finik.ui.cells.cell.FinikCellDefaults
+import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroup
+import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupConfig
+import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupConfig.Item
+import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupDefaults
+import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControl
+import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlConfig
+import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlConfig.Option
+import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlDefaults
+import io.github.chknkv.finik.ui.datadisplay.label.FinikLabel
+import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelConfig
+import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelDefaults
+import io.github.chknkv.finik.ui.foundation.surface.FinikSurface
+import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceDefaults
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubble
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleConfig
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleConfig.Align
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleConfig.Side
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleDefaults
 import io.github.chknkv.finik.ui.theme.FinikComponentStyles
 import io.github.chknkv.finik.ui.theme.FinikTheme
 import io.github.chknkv.finik.ui.theme.config.ColorTokens
@@ -125,6 +128,7 @@ private fun ComponentGallery(modifier: Modifier = Modifier) {
         InfoBubbleSamples()
         CellSamples()
         CellGroupSamples()
+        SurfaceSamples()
 
         BasicText(
             text = "FinikLabel",
@@ -268,6 +272,101 @@ private fun CellGroupSamples() {
                 )
             }
         }
+    }
+}
+
+/** Compares a compact surface with a full-width card whose action reaches the bottom edge. */
+@Composable
+private fun SurfaceSamples() {
+    val primary = ColorTokens.TextPrimary.getThemedColor()
+    val title = TextStyles.Title.getTextStyle().copy(color = primary)
+    Column(verticalArrangement = Arrangement.spacedBy(SizeTokens.Spacing12.getSize())) {
+        BasicText(
+            text = "FinikSurface",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Headline1.getTextStyle().copy(color = primary),
+        )
+        FinikSurface {
+            BasicText(text = "Rest day", style = title)
+        }
+        BasicText(
+            text = "Style overrides",
+            modifier = Modifier.semantics { heading() },
+            style = title,
+        )
+        FinikTheme(
+            colors = mapOf(ColorTokens.Surface to ColorTokens.AccentTint.getThemedColor()),
+            components = FinikComponentStyles(
+                surface = { it.copy(outlineColor = ColorTokens.Accent.getThemedColor()) },
+            ),
+        ) {
+            FinikTheme(
+                components = FinikComponentStyles(
+                    surface = { it.copy(shape = RoundedCornerShape(16.dp)) },
+                ),
+            ) {
+                val noPadding = SizeTokens.Spacing0.getSize()
+                FinikSurface(
+                    modifier = Modifier.fillMaxWidth(),
+                    style = FinikSurfaceDefaults.style().copy(
+                        horizontalPadding = noPadding,
+                        verticalPadding = noPadding,
+                        outlineWidth = 2.dp,
+                    ),
+                ) {
+                    WeeklyGoal()
+                }
+            }
+        }
+    }
+}
+
+/** Keeps the progress and the button action local to the sample. */
+@Composable
+private fun WeeklyGoal() {
+    var workouts by remember { mutableIntStateOf(5) }
+    val goal = 7
+    val padding = SizeTokens.Spacing16.getSize()
+    Column {
+        Column(
+            modifier = Modifier.padding(padding),
+            verticalArrangement = Arrangement.spacedBy(SizeTokens.Spacing8.getSize()),
+        ) {
+            BasicText(
+                text = "Weekly goal",
+                style = TextStyles.Title.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(SizeTokens.Spacing8.getSize())
+                    .clip(RoundedCornerShape(50))
+                    .background(ColorTokens.Divider.getThemedColor()),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(workouts.toFloat() / goal)
+                        .height(SizeTokens.Spacing8.getSize())
+                        .background(ColorTokens.Accent.getThemedColor()),
+                )
+            }
+            BasicText(
+                text = "$workouts of $goal workouts",
+                style = TextStyles.BodySmall.getTextStyle().copy(color = ColorTokens.TextSecondary.getThemedColor()),
+            )
+        }
+        BasicText(
+            text = if (workouts == goal) "Reset week" else "Log workout",
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(ColorTokens.Background.getThemedColor())
+                .clickable(role = Role.Button) { workouts = if (workouts == goal) 0 else workouts + 1 }
+                .padding(padding),
+            style = TextStyles.ButtonSmall.getTextStyle().copy(
+                color = ColorTokens.AccentForeground.getThemedColor(),
+                textAlign = TextAlign.Center,
+            ),
+        )
     }
 }
 

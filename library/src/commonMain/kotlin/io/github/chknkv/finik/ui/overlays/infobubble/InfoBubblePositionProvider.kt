@@ -1,12 +1,12 @@
-package io.github.chknkv.finik.ui.infobubble
+package io.github.chknkv.finik.ui.overlays.infobubble
 
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.PopupPositionProvider
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig.Align
-import io.github.chknkv.finik.ui.infobubble.FinikInfoBubbleConfig.Side
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleConfig.Align
+import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleConfig.Side
 
 /**
  * Final geometry shared by the popup and its drawing code.

@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.cell
+package io.github.chknkv.finik.ui.cells.cell
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable

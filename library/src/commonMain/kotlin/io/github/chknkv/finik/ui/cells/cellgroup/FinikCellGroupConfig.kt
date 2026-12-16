@@ -1,7 +1,7 @@
-package io.github.chknkv.finik.ui.cellgroup
+package io.github.chknkv.finik.ui.cells.cellgroup
 
 import androidx.compose.runtime.Immutable
-import io.github.chknkv.finik.ui.cell.FinikCellConfig
+import io.github.chknkv.finik.ui.cells.cell.FinikCellConfig
 
 /**
  * Defines the rows of a [FinikCellGroup].

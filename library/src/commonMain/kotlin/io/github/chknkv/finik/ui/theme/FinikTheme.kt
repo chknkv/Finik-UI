@@ -64,9 +64,9 @@ import io.github.chknkv.finik.ui.theme.systembars.SystemBarsAppearance
  * ```kotlin
  * import androidx.compose.runtime.Composable
  * import androidx.compose.ui.unit.dp
- * import io.github.chknkv.finik.ui.label.FinikLabel
- * import io.github.chknkv.finik.ui.label.FinikLabelConfig
- * import io.github.chknkv.finik.ui.label.FinikLabelDefaults
+ * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabel
+ * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelConfig
+ * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelDefaults
  * import io.github.chknkv.finik.ui.theme.FinikComponentStyles
  * import io.github.chknkv.finik.ui.theme.FinikTheme
  * import io.github.chknkv.finik.ui.theme.config.SizeTokens

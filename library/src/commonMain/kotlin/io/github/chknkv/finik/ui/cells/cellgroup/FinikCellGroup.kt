@@ -1,4 +1,4 @@
-package io.github.chknkv.finik.ui.cellgroup
+package io.github.chknkv.finik.ui.cells.cellgroup
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
-import io.github.chknkv.finik.ui.cell.FinikCell
+import io.github.chknkv.finik.ui.cells.cell.FinikCell
 
 /**
  * Groups [FinikCell] rows on one full-width surface. The group draws dividers only between
@@ -19,10 +19,10 @@ import io.github.chknkv.finik.ui.cell.FinikCell
  *
  * ```kotlin
  * import androidx.compose.runtime.Composable
- * import io.github.chknkv.finik.ui.cell.FinikCellConfig
- * import io.github.chknkv.finik.ui.cellgroup.FinikCellGroup
- * import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupConfig
- * import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupConfig.Item
+ * import io.github.chknkv.finik.ui.cells.cell.FinikCellConfig
+ * import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroup
+ * import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupConfig
+ * import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupConfig.Item
  *
  * @Composable
  * fun AccountGroup(openProfile: () -> Unit) {
@@ -42,11 +42,11 @@ import io.github.chknkv.finik.ui.cell.FinikCell
  * ```kotlin
  * import androidx.compose.runtime.Composable
  * import androidx.compose.ui.unit.dp
- * import io.github.chknkv.finik.ui.cell.FinikCellConfig
- * import io.github.chknkv.finik.ui.cellgroup.FinikCellGroup
- * import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupConfig
- * import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupConfig.Item
- * import io.github.chknkv.finik.ui.cellgroup.FinikCellGroupDefaults
+ * import io.github.chknkv.finik.ui.cells.cell.FinikCellConfig
+ * import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroup
+ * import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupConfig
+ * import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupConfig.Item
+ * import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupDefaults
  *
  * @Composable
  * fun StorageGroup() {

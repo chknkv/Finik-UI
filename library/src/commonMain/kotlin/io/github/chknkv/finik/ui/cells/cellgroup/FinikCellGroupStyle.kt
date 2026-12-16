@@ -1,10 +1,10 @@
-package io.github.chknkv.finik.ui.cellgroup
+package io.github.chknkv.finik.ui.cells.cellgroup
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
-import io.github.chknkv.finik.ui.cell.FinikCellStyle
+import io.github.chknkv.finik.ui.cells.cell.FinikCellStyle
 
 /**
  * Complete appearance of a [FinikCellGroup]. Copy [FinikCellGroupDefaults.style] to

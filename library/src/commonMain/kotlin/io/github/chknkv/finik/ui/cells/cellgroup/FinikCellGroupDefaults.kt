@@ -1,9 +1,9 @@
-package io.github.chknkv.finik.ui.cellgroup
+package io.github.chknkv.finik.ui.cells.cellgroup
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import io.github.chknkv.finik.ui.cell.FinikCellDefaults
+import io.github.chknkv.finik.ui.cells.cell.FinikCellDefaults
 import io.github.chknkv.finik.ui.theme.FinikTheme
 import io.github.chknkv.finik.ui.theme.config.ColorTokens
 import io.github.chknkv.finik.ui.theme.config.SizeTokens
