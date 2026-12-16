@@ -46,7 +46,7 @@ jobs:
             map(select(.merged_at != null and .merge_commit_sha != null
               and .base.repo.full_name == $repo and .base.ref == "develop"
               and .head.repo.full_name == $repo
-              and (.head.ref | test("^(hotfix/)?release_.+"))
+              and (.head.ref | test("^(release/|(hotfix/)?release_)[^/]+$"))
               and ($sha == "" or .merge_commit_sha == $sha)))
             | first // empty | [.merge_commit_sha, .head.ref] | @tsv
           ' <<< "$candidates")"
@@ -69,7 +69,7 @@ jobs:
           fi
 
           release_branch="${release_branch#hotfix/}"
-          printf 'sha=%s\nversion=%s\n' "$release_sha" "${release_branch#release_}" >> "$GITHUB_OUTPUT"
+          printf 'sha=%s\nversion=%s\n' "$release_sha" "${release_branch#release[/_]}" >> "$GITHUB_OUTPUT"
 
   upload:
     name: Upload to Central Portal
