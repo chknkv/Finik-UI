@@ -60,3 +60,9 @@ kotlin {
     }
 }
 ```
+
+## Documentation & Contributing
+
+- [Documentation](docs/README.md) — Explore components, screenshots, and usage examples.
+- [Contributing](CONTRIBUTING.md) — Learn how to report issues, propose changes, and submit pull requests.
+- [Changelog](CHANGELOG.md) — Review release highlights, breaking changes, and migration notes.
