@@ -1,21 +1,20 @@
 package io.github.chknkv.finik.ui.cells.cellgroup
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import io.github.chknkv.finik.ui.cells.cell.FinikCell
+import io.github.chknkv.finik.ui.foundation.surface.FinikSurface
+import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceConfig
 
 /**
- * Groups [FinikCell] rows on one full-width surface. The group draws dividers only between
- * rows, regardless of each row's divider flag. A single row retains the outer border.
- * An empty group occupies no space.
+ * Groups [FinikCell] rows on one full-width [FinikSurface]. The border overlays the rows
+ * without adding padding. Dividers appear only between rows, regardless of each row's
+ * divider flag. A single row retains the outer border. An empty group occupies no space.
  *
  * ```kotlin
  * import androidx.compose.runtime.Composable
@@ -37,7 +36,7 @@ import io.github.chknkv.finik.ui.cells.cell.FinikCell
  * }
  * ```
  *
- * Customize the border for one group while keeping the current row style.
+ * Customize the border and the dividers between rows for one group.
  *
  * ```kotlin
  * import androidx.compose.runtime.Composable
@@ -50,10 +49,18 @@ import io.github.chknkv.finik.ui.cells.cell.FinikCell
  *
  * @Composable
  * fun StorageGroup() {
- *     val storage = FinikCellConfig(title = "Storage", subtitle = "2 GB")
+ *     val defaults = FinikCellGroupDefaults.style()
  *     FinikCellGroup(
- *         config = FinikCellGroupConfig(items = listOf(Item(1, storage))),
- *         style = FinikCellGroupDefaults.style().copy(outlineWidth = 2.dp),
+ *         config = FinikCellGroupConfig(
+ *             items = listOf(
+ *                 Item(1, FinikCellConfig(title = "Storage", subtitle = "2 GB")),
+ *                 Item(2, FinikCellConfig(title = "Backups")),
+ *             ),
+ *         ),
+ *         style = defaults.copy(
+ *             outlineWidth = 2.dp,
+ *             cellStyle = defaults.cellStyle.copy(dividerThickness = 2.dp),
+ *         ),
  *     )
  * }
  * ```
@@ -71,21 +78,20 @@ fun FinikCellGroup(
 ) {
     if (config.items.isEmpty()) return
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(style.shape)
-            .background(style.backgroundColor)
-            .border(style.outlineWidth, style.outlineColor, style.shape)
-            .semantics { isTraversalGroup = true },
+    FinikSurface(
+        modifier = modifier.fillMaxWidth().semantics { isTraversalGroup = true },
+        config = FinikSurfaceConfig(reserveOutlineSpace = false),
+        style = style.surfaceStyle,
     ) {
-        config.items.forEachIndexed { index, item ->
-            key(item.id) {
-                FinikCell(
-                    config = item.config.copy(divider = index < config.items.lastIndex),
-                    style = style.cellStyle,
-                    onClick = item.onClick,
-                )
+        Column {
+            config.items.forEachIndexed { index, item ->
+                key(item.id) {
+                    FinikCell(
+                        config = item.config.copy(divider = index < config.items.lastIndex),
+                        style = style.cellStyle,
+                        onClick = item.onClick,
+                    )
+                }
             }
         }
     }

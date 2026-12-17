@@ -12,7 +12,8 @@ import androidx.compose.ui.unit.Dp
 /**
  * Wraps [content] in a shaped surface without handling input or merging child semantics.
  * The surface sizes itself to its content. Use a Column or Row inside the slot to arrange
- * multiple children. A visible border reserves its own width outside the content padding.
+ * multiple children. By default, a visible border reserves its own width in addition to
+ * the content padding. Set [FinikSurfaceConfig.reserveOutlineSpace] to false to overlay it.
  *
  * ```kotlin
  * import androidx.compose.runtime.Composable
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.Dp
  * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabel
  * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelConfig
  * import io.github.chknkv.finik.ui.foundation.surface.FinikSurface
+ * import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceConfig
  * import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceDefaults
  *
  * @Composable
@@ -32,6 +34,7 @@ import androidx.compose.ui.unit.Dp
  * @Composable
  * fun HighlightedGoalCard() {
  *     FinikSurface(
+ *         config = FinikSurfaceConfig(reserveOutlineSpace = false),
  *         style = FinikSurfaceDefaults.style().copy(outlineWidth = 2.dp),
  *     ) {
  *         FinikLabel(config = FinikLabelConfig(text = "5 of 7 workouts"))
@@ -40,7 +43,7 @@ import androidx.compose.ui.unit.Dp
  * ```
  *
  * @param modifier Applied to the surface root before clipping and drawing.
- * @param config Controls outline visibility. The outline is enabled by default.
+ * @param config Controls outline visibility and whether it takes up space.
  * @param style Complete appearance from [FinikSurfaceDefaults.style] or an explicit instance style.
  * @param content Composables placed at the top start of the same box, inside the padding.
  */
@@ -52,9 +55,8 @@ fun FinikSurface(
     content: @Composable () -> Unit,
 ) {
     val outline = if (config.showOutline && style.outlineWidth > Dp.Hairline) {
-        Modifier
-            .border(style.outlineWidth, style.outlineColor, style.shape)
-            .padding(style.outlineWidth)
+        val border = Modifier.border(style.outlineWidth, style.outlineColor, style.shape)
+        if (config.reserveOutlineSpace) border.padding(style.outlineWidth) else border
     } else {
         Modifier
     }

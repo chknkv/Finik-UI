@@ -14,8 +14,8 @@ import androidx.compose.ui.unit.Dp
  * @property outlineWidth Border thickness. Zero disables the outline even when
  * [FinikSurfaceConfig.showOutline] is true.
  * @property shape Outline and clipping shape for the background, content and press feedback.
- * @property horizontalPadding Space inside the outline on the start and end edges.
- * @property verticalPadding Space inside the outline on the top and bottom edges.
+ * @property horizontalPadding Start and end content padding, excluding any reserved outline space.
+ * @property verticalPadding Top and bottom content padding, excluding any reserved outline space.
  */
 @Immutable
 data class FinikSurfaceStyle(

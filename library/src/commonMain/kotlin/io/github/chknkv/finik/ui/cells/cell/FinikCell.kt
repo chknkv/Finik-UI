@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,52 +32,64 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
+import io.github.chknkv.finik.ui.datadisplay.label.FinikLabel
+import io.github.chknkv.finik.ui.foundation.divider.FinikDivider
+import io.github.chknkv.finik.ui.foundation.divider.FinikDividerStyle
 
 /**
  * Displays a full-width information or action row. The text and optional leading badge
  * share a top inset. The chevron points toward the end of the row in either layout direction.
- * Both images are decorative. The title and subtitle form a single accessible label.
  *
  * ```kotlin
  * import androidx.compose.runtime.Composable
  * import io.github.chknkv.finik.ui.cells.cell.FinikCell
  * import io.github.chknkv.finik.ui.cells.cell.FinikCellConfig
+ * import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelConfig
  *
  * @Composable
  * fun AccountRow(openAccount: () -> Unit) {
  *     FinikCell(
- *         config = FinikCellConfig(title = "Account", subtitle = "Profile and security", showChevron = true),
+ *         config = FinikCellConfig(
+ *             title = "Account",
+ *             subtitle = "Profile and security",
+ *             label = FinikLabelConfig(text = "Pro", tone = FinikLabelConfig.Tone.ACCENT),
+ *             showChevron = true,
+ *         ),
  *         onClick = openAccount,
  *     )
  * }
  * ```
  *
- * Keep the original colors of a supplied image and change its size for one row.
+ * Customize the divider for one row without changing other rows.
  *
  * ```kotlin
  * import androidx.compose.runtime.Composable
- * import androidx.compose.ui.graphics.Color
- * import androidx.compose.ui.graphics.painter.Painter
  * import androidx.compose.ui.unit.dp
  * import io.github.chknkv.finik.ui.cells.cell.FinikCell
  * import io.github.chknkv.finik.ui.cells.cell.FinikCellConfig
  * import io.github.chknkv.finik.ui.cells.cell.FinikCellDefaults
+ * import io.github.chknkv.finik.ui.theme.config.ColorTokens
+ * import io.github.chknkv.finik.ui.theme.config.getThemedColor
  *
  * @Composable
- * fun PlanRow(icon: Painter) {
+ * fun PlanRow() {
  *     FinikCell(
- *         config = FinikCellConfig(title = "Family plan", icon = icon, divider = false),
- *         style = FinikCellDefaults.style().copy(iconSize = 24.dp, iconTint = Color.Unspecified),
+ *         config = FinikCellConfig(title = "Family plan"),
+ *         style = FinikCellDefaults.style().copy(
+ *             dividerColor = ColorTokens.Accent.getThemedColor(),
+ *             dividerThickness = 2.dp,
+ *         ),
  *     )
  * }
  * ```
  *
- * @param config Text, optional leading image, line limits, chevron and divider visibility.
+ * @param config Text, optional leading image and label, line limits, chevron and divider visibility.
  * @param modifier Applied to the root of the row.
  * @param style Complete appearance. Defaults to [FinikCellDefaults.style] in the current theme.
  * @param onClick Action invoked when the row is activated. The default null value makes the
@@ -117,17 +128,24 @@ fun FinikCell(
         ) {
             config.icon?.let { CellIcon(it, style) }
             CellText(config, style, Modifier.weight(1f))
+            config.label?.let { label ->
+                FinikLabel(
+                    config = label,
+                    modifier = Modifier.align(Alignment.CenterVertically).layout { measurable, constraints ->
+                        val limit = if (constraints.hasBoundedWidth) constraints.maxWidth / 2 else constraints.maxWidth
+                        val placeable = measurable.measure(constraints.copy(maxWidth = limit))
+                        layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+                    },
+                )
+            }
             if (config.showChevron) {
                 CellChevron(style, Modifier.align(Alignment.CenterVertically))
             }
         }
         if (config.divider) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .height(style.dividerThickness)
-                    .background(style.dividerColor),
+            FinikDivider(
+                modifier = Modifier.align(Alignment.BottomCenter),
+                style = FinikDividerStyle(color = style.dividerColor, thickness = style.dividerThickness),
             )
         }
     }

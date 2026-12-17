@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.Dp
  * @property minTouchSize Minimum row width and height, 48 dp by default.
  * @property horizontalPadding Space at the start and end of the row.
  * @property verticalPadding Space above and below the content, excluding the divider.
- * @property slotGap Horizontal space between the visible icon, text block, and chevron.
+ * @property slotGap Horizontal space between the visible icon, text block, label and chevron.
  * @property textGap Vertical space between the title and subtitle.
  * @property iconEndPadding Additional space after the leading badge.
  * @property iconBackgroundColor Fill of the badge behind the leading icon.
