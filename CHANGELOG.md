@@ -5,6 +5,7 @@
 ### Added
 
 - `FinikSurface` wraps arbitrary Compose content with a customizable fill, outline, shape and padding. Use `FinikComponentStyles.surface` to customize a subtree.
+- `FinikDivider` separates items with a full-width horizontal line by default. Use `widthFraction` to shorten it and `alignment` to position it at the start, center, or end. Start and end mirror in RTL layouts. Customize color and thickness per instance or through `FinikComponentStyles.divider`.
 
 ## [0.2.0]
 

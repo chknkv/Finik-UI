@@ -60,7 +60,11 @@ import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControl
 import io.github.chknkv.finik.ui.datadisplay.label.FinikLabel
 import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelConfig
 import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelDefaults
+import io.github.chknkv.finik.ui.foundation.divider.FinikDivider
+import io.github.chknkv.finik.ui.foundation.divider.FinikDividerConfig
+import io.github.chknkv.finik.ui.foundation.divider.FinikDividerDefaults
 import io.github.chknkv.finik.ui.foundation.surface.FinikSurface
+import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceConfig
 import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceDefaults
 import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubble
 import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleConfig
@@ -129,6 +133,7 @@ private fun ComponentGallery(modifier: Modifier = Modifier) {
         CellSamples()
         CellGroupSamples()
         SurfaceSamples()
+        DividerSamples()
 
         BasicText(
             text = "FinikLabel",
@@ -367,6 +372,63 @@ private fun WeeklyGoal() {
                 textAlign = TextAlign.Center,
             ),
         )
+    }
+}
+
+/** Compares full-width and text-aligned separators with three shorter lines. */
+@Composable
+private fun DividerSamples() {
+    val primary = ColorTokens.TextPrimary.getThemedColor()
+    val bookmark = rememberVectorPainter(bookmarkIcon())
+    val cellStyle = FinikCellDefaults.style().copy(horizontalPadding = SizeTokens.Spacing0.getSize())
+    val textInset = cellStyle.iconBadgeSize + cellStyle.iconEndPadding + cellStyle.slotGap
+    Column(verticalArrangement = Arrangement.spacedBy(SizeTokens.Spacing12.getSize())) {
+        BasicText(
+            text = "FinikDivider",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Headline1.getTextStyle().copy(color = primary),
+        )
+        FinikSurface(
+            config = FinikSurfaceConfig(showOutline = false),
+            style = FinikSurfaceDefaults.style().copy(verticalPadding = SizeTokens.Spacing4.getSize()),
+        ) {
+            Column {
+                FinikCell(config = FinikCellConfig(title = "Library", divider = false), style = cellStyle)
+                FinikDivider()
+                FinikCell(
+                    config = FinikCellConfig(title = "Reading list", icon = bookmark, divider = false),
+                    style = cellStyle,
+                )
+                FinikDivider(modifier = Modifier.padding(start = textInset))
+                FinikCell(
+                    config = FinikCellConfig(title = "Favorites", icon = bookmark, divider = false),
+                    style = cellStyle,
+                )
+            }
+        }
+        BasicText(
+            text = "Style overrides",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Title.getTextStyle().copy(color = primary),
+        )
+        val line = FinikDividerConfig(widthFraction = 0.75f)
+        FinikTheme(
+            colors = mapOf(ColorTokens.Divider to ColorTokens.Accent.getThemedColor()),
+            components = FinikComponentStyles(divider = { it.copy(thickness = 2.dp) }),
+        ) {
+            FinikDivider(config = line)
+            FinikTheme(
+                components = FinikComponentStyles(
+                    divider = { it.copy(color = ColorTokens.Warning.getThemedColor()) },
+                ),
+            ) {
+                FinikDivider(config = line.copy(alignment = Alignment.CenterHorizontally))
+                FinikDivider(
+                    config = line.copy(alignment = Alignment.End),
+                    style = FinikDividerDefaults.style().copy(thickness = 4.dp),
+                )
+            }
+        }
     }
 }
 

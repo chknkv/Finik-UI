@@ -6,6 +6,7 @@ import io.github.chknkv.finik.ui.cells.cell.FinikCellStyle
 import io.github.chknkv.finik.ui.cells.cellgroup.FinikCellGroupStyle
 import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControlStyle
 import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelStyle
+import io.github.chknkv.finik.ui.foundation.divider.FinikDividerStyle
 import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceStyle
 import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleStyle
 
@@ -25,6 +26,8 @@ import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleStyle
  * customizations. The default preserves both.
  * @property surface Transforms each surface style after parent customizations.
  * The default preserves its fill, outline, shape and padding.
+ * @property divider Transforms each divider style after parent customizations.
+ * The default preserves the resolved line color and thickness.
  */
 @Immutable
 class FinikComponentStyles(
@@ -34,6 +37,7 @@ class FinikComponentStyles(
     val cell: @Composable (FinikCellStyle) -> FinikCellStyle = { it },
     val cellGroup: @Composable (FinikCellGroupStyle) -> FinikCellGroupStyle = { it },
     val surface: @Composable (FinikSurfaceStyle) -> FinikSurfaceStyle = { it },
+    val divider: @Composable (FinikDividerStyle) -> FinikDividerStyle = { it },
 ) {
     /**
      * Combines the transforms of two nested themes.
@@ -48,5 +52,6 @@ class FinikComponentStyles(
             cell = { defaults -> overrides.cell(cell(defaults)) },
             cellGroup = { defaults -> overrides.cellGroup(cellGroup(defaults)) },
             surface = { defaults -> overrides.surface(surface(defaults)) },
+            divider = { defaults -> overrides.divider(divider(defaults)) },
         )
 }
