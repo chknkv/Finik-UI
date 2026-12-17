@@ -187,7 +187,7 @@ private fun ComponentGallery(modifier: Modifier = Modifier) {
     }
 }
 
-/** Shows a static row, an action and a painter with its original colors. */
+/** Shows custom dividers, a label before a chevron and a painter with its original colors. */
 @Composable
 private fun CellSamples() {
     var expanded by remember { mutableStateOf(false) }
@@ -200,10 +200,18 @@ private fun CellSamples() {
         )
         FinikCell(config = FinikCellConfig(title = "Library"))
         FinikCell(
+            config = FinikCellConfig(title = "Family plan"),
+            style = FinikCellDefaults.style().copy(
+                dividerColor = ColorTokens.Accent.getThemedColor(),
+                dividerThickness = 2.dp,
+            ),
+        )
+        FinikCell(
             config = FinikCellConfig(
                 title = "Bookmarks",
                 subtitle = if (expanded) "Design systems, Typography, Accessibility" else "3 saved articles",
                 icon = bookmark,
+                label = FinikLabelConfig(text = "New", tone = FinikLabelConfig.Tone.ACCENT),
                 showChevron = true,
             ),
             onClick = { expanded = !expanded },
@@ -220,7 +228,7 @@ private fun CellSamples() {
     }
 }
 
-/** Shows independent row actions and the effect of nested themes on a single-row group. */
+/** Shows independent actions, a themed single row and a group with custom dividers. */
 @Composable
 private fun CellGroupSamples() {
     var offline by remember { mutableStateOf(false) }
@@ -277,6 +285,25 @@ private fun CellGroupSamples() {
                 )
             }
         }
+        val defaults = FinikCellGroupDefaults.style()
+        FinikCellGroup(
+            config = FinikCellGroupConfig(
+                items = listOf(
+                    Item(1, FinikCellConfig(title = "Storage", subtitle = "2 GB")),
+                    Item(
+                        id = 2,
+                        config = FinikCellConfig(
+                            title = "Backups",
+                            label = FinikLabelConfig(text = "On", tone = FinikLabelConfig.Tone.ACCENT, dot = true),
+                        ),
+                    ),
+                ),
+            ),
+            style = defaults.copy(
+                outlineWidth = 2.dp,
+                cellStyle = defaults.cellStyle.copy(dividerThickness = 2.dp),
+            ),
+        )
     }
 }
 
