@@ -63,6 +63,9 @@ import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelDefaults
 import io.github.chknkv.finik.ui.foundation.divider.FinikDivider
 import io.github.chknkv.finik.ui.foundation.divider.FinikDividerConfig
 import io.github.chknkv.finik.ui.foundation.divider.FinikDividerDefaults
+import io.github.chknkv.finik.ui.foundation.icon.FinikIcon
+import io.github.chknkv.finik.ui.foundation.icon.FinikIconConfig
+import io.github.chknkv.finik.ui.foundation.icon.FinikIconDefaults
 import io.github.chknkv.finik.ui.foundation.surface.FinikSurface
 import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceConfig
 import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceDefaults
@@ -134,6 +137,7 @@ private fun ComponentGallery(modifier: Modifier = Modifier) {
         CellGroupSamples()
         SurfaceSamples()
         DividerSamples()
+        IconSamples()
 
         BasicText(
             text = "FinikLabel",
@@ -458,6 +462,130 @@ private fun DividerSamples() {
         }
     }
 }
+
+/** Shows size, tint, aspect ratio and background overrides for caller-owned images. */
+@Composable
+private fun IconSamples() {
+    val primary = ColorTokens.TextPrimary.getThemedColor()
+    val gap = SizeTokens.Spacing12.getSize()
+    val heart = remember { heartIcon() }
+    val bookmark = FinikIconConfig(painter = rememberVectorPainter(bookmarkIcon()))
+    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+        BasicText(
+            text = "FinikIcon",
+            modifier = Modifier.semantics { heading() },
+            style = TextStyles.Headline1.getTextStyle().copy(color = primary),
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            listOf(
+                FinikIconConfig.Size.EXTRA_SMALL to FinikIconConfig.Tone.SECONDARY,
+                FinikIconConfig.Size.SMALL to FinikIconConfig.Tone.PRIMARY,
+                FinikIconConfig.Size.MEDIUM to FinikIconConfig.Tone.ACCENT,
+                FinikIconConfig.Size.LARGE to FinikIconConfig.Tone.WARNING,
+                FinikIconConfig.Size.EXTRA_LARGE to FinikIconConfig.Tone.DANGER,
+            ).forEach { (size, tone) ->
+                FinikIcon(
+                    config = FinikIconConfig(painter = rememberVectorPainter(heart), size = size, tone = tone),
+                )
+            }
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            FinikIcon(config = bookmark)
+            BasicText(text = "Bookmarks", style = TextStyles.BodySmall.getTextStyle().copy(color = primary))
+        }
+        val title = TextStyles.Title.getTextStyle().copy(color = primary)
+        BasicText(text = "Tones", modifier = Modifier.semantics { heading() }, style = title)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
+        ) {
+            FinikIconConfig.Tone.entries.forEach { tone ->
+                FinikIcon(config = bookmark.copy(showBackground = true, tone = tone))
+            }
+        }
+        BasicText(text = "Background shapes", modifier = Modifier.semantics { heading() }, style = title)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
+        ) {
+            FinikIconConfig.BackgroundShape.entries.forEach { shape ->
+                FinikIcon(
+                    config = bookmark.copy(
+                        showBackground = true,
+                        tone = FinikIconConfig.Tone.SUCCESS,
+                        backgroundShape = shape,
+                    ),
+                )
+            }
+        }
+        BasicText(
+            text = "Style overrides",
+            modifier = Modifier.semantics { heading() },
+            style = title,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            FinikIcon(config = bookmark.copy(showBackground = true))
+            FinikTheme(
+                colors = mapOf(ColorTokens.NeutralTint to ColorTokens.AccentTint.getThemedColor()),
+                components = FinikComponentStyles(icon = { it.copy(backgroundShape = RoundedCornerShape(12.dp)) }),
+            ) {
+                FinikTheme(components = FinikComponentStyles(icon = { it.copy(backgroundSize = 48.dp) })) {
+                    FinikIcon(config = bookmark.copy(showBackground = true))
+                    FinikIcon(
+                        config = bookmark.copy(showBackground = true),
+                        style = FinikIconDefaults.style().copy(tint = Color.Unspecified),
+                    )
+                }
+            }
+            FinikIcon(
+                config = FinikIconConfig(
+                    painter = rememberVectorPainter(remember { batteryIcon() }),
+                    contentDescription = "Battery full",
+                    size = FinikIconConfig.Size.EXTRA_LARGE,
+                ),
+            )
+        }
+    }
+}
+
+/** Square outline used to compare icon sizes and tints. */
+private fun heartIcon(): ImageVector =
+    ImageVector.Builder("Heart", 24.dp, 24.dp, 24f, 24f).apply {
+        path(stroke = SolidColor(Color.Black), strokeLineWidth = 2f) {
+            moveTo(12f, 21f)
+            lineTo(3.5f, 12.5f)
+            curveTo(-2f, 6f, 6f, -1f, 12f, 6f)
+            curveTo(18f, -1f, 26f, 6f, 20.5f, 12.5f)
+            close()
+        }
+    }.build()
+
+/** A wide image for checking that a square icon slot preserves proportions. */
+private fun batteryIcon(): ImageVector =
+    ImageVector.Builder("Battery", 24.dp, 12.dp, 24f, 12f).apply {
+        path(fill = SolidColor(Color.Black)) {
+            moveTo(0f, 0f)
+            lineTo(21f, 0f)
+            lineTo(21f, 4f)
+            lineTo(24f, 4f)
+            lineTo(24f, 8f)
+            lineTo(21f, 8f)
+            lineTo(21f, 12f)
+            lineTo(0f, 12f)
+            close()
+        }
+    }.build()
 
 /** Builds a two-tone sample image from the current palette. */
 @Composable

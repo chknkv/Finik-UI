@@ -4,12 +4,15 @@
 
 ### Added
 
+- `FinikIcon` displays a caller-provided painter with an optional shaped background. Choose from five sizes, seven tones and three background shapes. Use `FinikIconConfig.Tone.ORIGINAL` to preserve image colors. Customize the style per instance or through `FinikComponentStyles.icon`. A hidden background takes up no space.
+- `ColorTokens.SuccessForeground` and `ColorTokens.SuccessTint` let themes style successful outcomes independently of the brand accent.
 - `FinikSurface` wraps arbitrary Compose content with a customizable fill, outline, shape and padding. Use `FinikComponentStyles.surface` to customize a subtree. A visible outline reserves space by default. Set `FinikSurfaceConfig(reserveOutlineSpace = false)` to draw it over the content.
 - `FinikDivider` separates items with a full-width horizontal line by default. Use `widthFraction` to shorten it and `alignment` to position it at the start, center, or end. Start and end mirror in RTL layouts. Customize color and thickness per instance or through `FinikComponentStyles.divider`.
 - `FinikCellConfig.label` accepts an optional `FinikLabelConfig` to show a status, counter, or dot before the chevron or at the end of the row when the chevron is hidden.
 
 ### Changed
 
+- `FinikCell` uses `FinikIcon` for its leading image. The cell's existing style still controls the image and badge.
 - `FinikCell` now uses `FinikDivider` for its bottom line. The existing `divider`, `dividerColor`, and `dividerThickness` settings still apply.
 - `FinikCellGroup` now uses one `FinikSurface` for the background, shape, and outline. The outline adds no padding, and dividers appear only between rows. Setting `outlineWidth = 0.dp` now hides the outline.
 - The new `label` parameter precedes `showChevron` in `FinikCellConfig`. If you passed `showChevron` positionally, use named arguments from `showChevron` onward.
