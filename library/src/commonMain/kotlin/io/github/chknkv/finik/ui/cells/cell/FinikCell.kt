@@ -1,9 +1,7 @@
 package io.github.chknkv.finik.ui.cells.cell
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -26,10 +24,8 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.layout
@@ -41,6 +37,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import io.github.chknkv.finik.ui.datadisplay.label.FinikLabel
 import io.github.chknkv.finik.ui.foundation.divider.FinikDivider
 import io.github.chknkv.finik.ui.foundation.divider.FinikDividerStyle
+import io.github.chknkv.finik.ui.foundation.icon.FinikIcon
+import io.github.chknkv.finik.ui.foundation.icon.FinikIconConfig
+import io.github.chknkv.finik.ui.foundation.icon.FinikIconStyle
 
 /**
  * Displays a full-width information or action row. The text and optional leading badge
@@ -186,20 +185,17 @@ private fun CellText(config: FinikCellConfig, style: FinikCellStyle, modifier: M
  */
 @Composable
 private fun CellIcon(icon: Painter, style: FinikCellStyle) {
-    Box(
-        modifier = Modifier
-            .padding(end = style.iconEndPadding)
-            .size(style.iconBadgeSize)
-            .background(style.iconBackgroundColor, style.iconShape),
-        contentAlignment = Alignment.Center,
-    ) {
-        Image(
-            painter = icon,
-            contentDescription = null,
-            modifier = Modifier.size(style.iconSize),
-            colorFilter = if (style.iconTint.isSpecified) ColorFilter.tint(style.iconTint) else null,
-        )
-    }
+    FinikIcon(
+        config = FinikIconConfig(painter = icon, showBackground = true),
+        modifier = Modifier.padding(end = style.iconEndPadding),
+        style = FinikIconStyle(
+            iconSize = style.iconSize,
+            tint = style.iconTint,
+            backgroundSize = style.iconBadgeSize,
+            backgroundColor = style.iconBackgroundColor,
+            backgroundShape = style.iconShape,
+        ),
+    )
 }
 
 /**

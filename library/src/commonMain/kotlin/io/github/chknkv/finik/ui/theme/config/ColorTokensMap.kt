@@ -40,6 +40,10 @@ fun darkThemeTokensMap(): Map<ColorTokens, Color> = mapOf(
     ColorTokens.DangerTint to Red800,
     ColorTokens.DangerForeground to Red50,
 
+    // Success
+    ColorTokens.SuccessTint to Green910,
+    ColorTokens.SuccessForeground to Green300,
+
     // Neutral
     ColorTokens.NeutralTint to Ink800,
 )
@@ -81,6 +85,10 @@ fun lightThemeTokensMap(): Map<ColorTokens, Color> = mapOf(
     ColorTokens.Danger to Red600,
     ColorTokens.DangerTint to Red90,
     ColorTokens.DangerForeground to Red700,
+
+    // Success
+    ColorTokens.SuccessTint to Green100,
+    ColorTokens.SuccessForeground to Green700,
 
     // Neutral
     ColorTokens.NeutralTint to Paper25,

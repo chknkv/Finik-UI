@@ -45,6 +45,10 @@ enum class ColorTokens {
     DangerTint, // Subtle fill for danger elements.
     DangerForeground, // Danger text and icons.
 
+    // Success
+    SuccessTint, // Subtle fill for successful outcomes.
+    SuccessForeground, // Success text and icons.
+
     // Neutral
     NeutralTint, // Subtle fill for neutral elements.
 }
