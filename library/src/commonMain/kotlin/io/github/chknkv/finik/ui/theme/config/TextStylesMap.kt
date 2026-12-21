@@ -106,7 +106,7 @@ fun textStylesMap(): Map<TextStyles, TextStyle> = mapOf(
     ),
     TextStyles.BodyCompact to TextStyle(
         fontSize = 15.sp,
-        lineHeight = 20.sp,
+        lineHeight = 17.sp,
         fontWeight = FontWeight.Normal,
         letterSpacing = 0.sp,
         fontFamily = FontFamily.Default,
@@ -127,7 +127,7 @@ fun textStylesMap(): Map<TextStyles, TextStyle> = mapOf(
     ),
     TextStyles.Supporting to TextStyle(
         fontSize = 13.sp,
-        lineHeight = 18.sp,
+        lineHeight = 14.4.sp,
         fontWeight = FontWeight.Normal,
         letterSpacing = 0.sp,
         fontFamily = FontFamily.Default,

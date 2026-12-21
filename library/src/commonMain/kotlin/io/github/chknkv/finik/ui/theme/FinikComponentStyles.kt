@@ -10,6 +10,8 @@ import io.github.chknkv.finik.ui.foundation.divider.FinikDividerStyle
 import io.github.chknkv.finik.ui.foundation.icon.FinikIconStyle
 import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceStyle
 import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleStyle
+import io.github.chknkv.finik.ui.overlays.snackbar.FinikSnackbarStyle
+import io.github.chknkv.finik.ui.overlays.snackbarhost.FinikSnackbarHostStyle
 
 /**
  * Customizes component styles within a [FinikTheme] subtree.
@@ -31,6 +33,9 @@ import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleStyle
  * The default preserves the resolved line color and thickness.
  * @property icon Transforms the resolved icon style after parent customizations.
  * The default preserves the image tint, size and background appearance.
+ * @property snackbar Transforms each message after parent customizations. Defaults to identity.
+ * @property snackbarHost Transforms host placement and the resolved snackbar style after parent
+ * customizations. The default preserves both.
  */
 @Immutable
 class FinikComponentStyles(
@@ -42,6 +47,8 @@ class FinikComponentStyles(
     val surface: @Composable (FinikSurfaceStyle) -> FinikSurfaceStyle = { it },
     val divider: @Composable (FinikDividerStyle) -> FinikDividerStyle = { it },
     val icon: @Composable (FinikIconStyle) -> FinikIconStyle = { it },
+    val snackbar: @Composable (FinikSnackbarStyle) -> FinikSnackbarStyle = { it },
+    val snackbarHost: @Composable (FinikSnackbarHostStyle) -> FinikSnackbarHostStyle = { it },
 ) {
     /**
      * Combines the transforms of two nested themes.
@@ -58,5 +65,7 @@ class FinikComponentStyles(
             surface = { defaults -> overrides.surface(surface(defaults)) },
             divider = { defaults -> overrides.divider(divider(defaults)) },
             icon = { defaults -> overrides.icon(icon(defaults)) },
+            snackbar = { defaults -> overrides.snackbar(snackbar(defaults)) },
+            snackbarHost = { defaults -> overrides.snackbarHost(snackbarHost(defaults)) },
         )
 }

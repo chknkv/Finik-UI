@@ -42,7 +42,8 @@ internal fun CatalogNavigation(
     content: @Composable (Page, ScrollState, Boolean, (Page) -> Unit, () -> Boolean) -> Unit,
 ) {
     var currentId by rememberSaveable { mutableIntStateOf(Page.HOME.id) }
-    val current = Page.entries.first { it.id == currentId }
+    val routeId = currentId
+    val current = if (routeId == 118) Page.SNACKBAR else Page.entries.first { it.id == routeId }
     val path = remember(current) { generateSequence(current) { it.parent }.toList().asReversed() }
     val events = rememberNavigationEventState(NavigationEventInfo.None)
     val gesture = events.transitionState as? InProgress
@@ -70,7 +71,7 @@ internal fun CatalogNavigation(
     }
 
     fun back(): Boolean {
-        if (current.parent == null || animating || currentId != current.id) return false
+        if (current.parent == null || animating || currentId != routeId) return false
         settle(pop = true)
         return true
     }

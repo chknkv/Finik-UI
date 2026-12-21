@@ -33,8 +33,10 @@ kotlin {
         commonMain.dependencies {
             api(libs.compose.runtime)
             api(libs.compose.ui)
+            implementation(libs.compose.animation.core)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material.ripple)
+            implementation(libs.kotlinx.coroutines.core)
         }
         androidMain.dependencies {
             implementation(libs.androidx.core)

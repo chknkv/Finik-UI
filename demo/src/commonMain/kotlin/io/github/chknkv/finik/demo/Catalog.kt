@@ -15,7 +15,6 @@ internal enum class Category(val title: String) {
     CHIPS("Chips"),
     CONTROLS("Controls"),
     DATA_DISPLAY("Data Display"),
-    FEEDBACK("Feedback"),
     INPUTS("Inputs"),
     LOADING("Loading"),
     MENUS("Menus"),
@@ -43,9 +42,11 @@ internal enum class Page(
     SURFACE(8, Category.FOUNDATION, "FinikSurface", "Group content on a styled background.", needsWork = true),
     CELL(9, Category.CELLS, "FinikCell", "Show a single list item.", needsWork = true),
     CELL_GROUP(10, Category.CELLS, "FinikCellGroup", "Group related rows with dividers."),
-    SEGMENTS(11, Category.CONTROLS, "FinikSegmentedControl", "Choose one option from a set.", needsWork = true),
+    SEGMENTS(11, Category.CONTROLS, "FinikSegmentedControl", "Choose one option from a set."),
     LABEL(12, Category.DATA_DISPLAY, "FinikLabel", "Show a status, count, or dot."),
-    BUBBLE(13, Category.OVERLAYS, "FinikInfoBubble", "Show a hint next to a control.", needsWork = true),
+    BUBBLE(13, Category.OVERLAYS, "FinikInfoBubble", "Show a hint next to a control."),
+
+    SNACKBAR(117, Category.OVERLAYS, "FinikSnackbar", "Show messages and queue them with FinikSnackbarHost."),
 
     PROGRESS_BAR(Category.BARS, "FinikProgressBar", "Show progress along a track.", task = 32),
     SEGMENTED_BAR(Category.BARS, "FinikSegmentedBar", "Divide a bar into segments.", task = 33),
@@ -88,9 +89,6 @@ internal enum class Page(
     SWITCH(Category.CONTROLS, "FinikSwitch", "Turn a setting on or off.", task = 38),
 
     COPYABLE_FIELD(Category.DATA_DISPLAY, "FinikCopyableField", "Copy a value to the clipboard.", task = 57),
-
-    SNACKBAR(Category.FEEDBACK, "FinikSnackbar", "Show a brief notification.", task = 17),
-    SNACKBAR_HOST(Category.FEEDBACK, "FinikSnackbarHost", "Manage a queue of notifications.", task = 18),
 
     OTP_FIELD(Category.INPUTS, "FinikOtpField", "Enter a one-time code.", task = 54),
     PASSCODE(Category.INPUTS, "FinikPasscode", "Enter a numeric passcode.", task = 72),
@@ -150,6 +148,7 @@ internal val appearanceOptions = listOf(
 internal object CatalogText {
     const val todo = "TODO"
     const val needWork = "Need work"
+    const val changeButtons = "Change Buttons"
     const val themeTokens = "Theme tokens"
     const val palette = "Palette"
     fun pendingTask(number: Int) = "$todo: FINIK-$number"
@@ -158,7 +157,13 @@ internal object CatalogText {
     const val default = "Default"
     const val variants = "Variants"
     const val overrides = "Style overrides"
-    const val specimen = "The quick brown fox jumps over the lazy dog."
+    const val specimen = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor " +
+        "incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation " +
+        "ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit " +
+        "in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat " +
+        "non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis " +
+        "unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, " +
+        "eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
     fun size(value: String) = "$value dp"
     fun weight(value: Int) = "Weight $value"
     fun lineHeight(value: String) = "Line height $value"
@@ -231,6 +236,13 @@ internal object CatalogText {
     const val language = "Language"
     const val english = "English"
     const val russian = "Russian"
+    const val quarter = "Quarter"
+    fun quarterNumber(number: Int) = "Q$number"
+    const val readingGoal = "Daily reading goal"
+    fun minutes(value: Int) = "$value min"
+    const val allActivity = "All activity in my reading groups"
+    const val replies = "Replies to my comments and reviews"
+    const val mentions = "Mentions of me in discussions"
     const val period = "Period"
     const val day = "Day"
     const val week = "Week"
@@ -244,6 +256,23 @@ internal object CatalogText {
     const val tapToClose = "Tap to close"
     const val custom = "Custom style"
     const val customHint = "The theme sets the shape. This hint overrides its padding."
+    const val shortMessage = "Text only · 4 s"
+    const val longMessage = "Multiline with Undo · 10 s"
+    const val fullMessage = "Icon, subtitle and actions · 10 s"
+    const val queueMessages = "Queue 3 messages"
+    const val customMessage = "Custom style · 4 s"
+    const val removed = "Bookmark removed"
+    const val removedDetails = "This article is no longer in your reading list."
+    const val removedLong = "The article you saved for your next trip was removed from your reading list."
+    const val undo = "Undo"
+    const val closeMessage = "Close notification"
+    const val restored = "Bookmark restored"
+    const val closed = "Notification closed"
+    const val expired = "Notification timed out"
+    const val queueStart = "1 of 3 · Bookmark removed"
+    const val queueMiddle = "2 of 3 · Reading list updated"
+    const val queueEnd = "3 of 3 · Changes synced"
+    const val queueHint = "Tap Undo on the first message, then let the second time out."
     const val dot = "Dot only"
     const val label = "Label"
     const val component = "Component"

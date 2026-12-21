@@ -41,6 +41,8 @@ internal fun CatalogGroup(
                     label = when {
                         page.task != null -> FinikLabelConfig(CatalogText.todo, FinikLabelConfig.Tone.DANGER)
                         page.needsWork -> FinikLabelConfig(CatalogText.needWork, FinikLabelConfig.Tone.WARNING)
+                        page == Page.BUBBLE || page == Page.SNACKBAR ->
+                            FinikLabelConfig(CatalogText.changeButtons, FinikLabelConfig.Tone.NEUTRAL)
                         else -> null
                     },
                     showChevron = true,
