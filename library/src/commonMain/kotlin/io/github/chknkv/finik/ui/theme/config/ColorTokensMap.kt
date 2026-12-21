@@ -57,7 +57,7 @@ fun darkThemeTokensMap(): Map<ColorTokens, Color> = mapOf(
 fun lightThemeTokensMap(): Map<ColorTokens, Color> = mapOf(
     // Shared colors
     ColorTokens.Background to Paper0,
-    ColorTokens.Surface to Paper1,
+    ColorTokens.Surface to Paper7,
     ColorTokens.SurfaceInverse to Ink900,
     ColorTokens.Divider to Paper5,
 

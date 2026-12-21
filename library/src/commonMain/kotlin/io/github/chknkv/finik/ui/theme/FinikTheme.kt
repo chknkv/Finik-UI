@@ -227,3 +227,12 @@ private fun getColorsThemeTokens(isDarkTheme: Boolean): Map<ColorTokens, Color> 
  */
 internal fun CompositionLocalConsumerModifierNode.currentColorTokens(): Map<ColorTokens, Color> =
     currentValueOf(LocalColorTokens)
+
+/**
+ * Resolves a custom press color or the primary text color at the default ripple opacity.
+ *
+ * @receiver An attached node in the control's theme.
+ */
+internal fun CompositionLocalConsumerModifierNode.currentRippleColor(): Color =
+    currentValueOf(LocalColorOverrides)[ColorTokens.PressedOverlay]
+        ?: currentColorTokens().getValue(ColorTokens.TextPrimary).copy(alpha = 0.10f)

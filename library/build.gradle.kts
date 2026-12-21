@@ -34,6 +34,7 @@ kotlin {
             api(libs.compose.runtime)
             api(libs.compose.ui)
             implementation(libs.compose.foundation)
+            implementation(libs.compose.material.ripple)
         }
         androidMain.dependencies {
             implementation(libs.androidx.core)

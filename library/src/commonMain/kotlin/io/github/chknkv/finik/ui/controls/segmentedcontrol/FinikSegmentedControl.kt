@@ -27,6 +27,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
+import io.github.chknkv.finik.ui.theme.finikRipple
 import kotlinx.coroutines.flow.flow
 
 /**
@@ -79,7 +80,7 @@ import kotlinx.coroutines.flow.flow
  * @param config Group label and options in display order.
  * @param selectedId ID of the current option. Update it together with the options if needed.
  * @param onSelectedChange Receives the ID of a different option when activated. Activating
- * the current option leaves it selected without a press overlay, callback or haptic feedback.
+ * the current option leaves it selected without a ripple, callback or haptic feedback.
  * @param modifier Applied to the column containing the label and the row.
  * @param style Complete appearance, resolved from the nearest theme by default.
  * @throws IllegalArgumentException If [selectedId] is absent from the options.
@@ -94,6 +95,7 @@ fun FinikSegmentedControl(
 ) {
     require(config.options.any { it.id == selectedId }) { "selectedId must match an option." }
     val haptics = LocalHapticFeedback.current
+    val ripple = finikRipple()
 
     Column(modifier = modifier.fillMaxWidth()) {
         BasicText(
@@ -125,6 +127,7 @@ fun FinikSegmentedControl(
                             .selectable(
                                 selected = selected,
                                 interactionSource = rememberSegmentInteractions(selected),
+                                indication = ripple,
                                 role = Role.RadioButton,
                                 onClick = {
                                     if (!selected) {

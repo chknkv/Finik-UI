@@ -1,7 +1,6 @@
 package io.github.chknkv.finik.ui.cells.cell
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -40,6 +39,7 @@ import io.github.chknkv.finik.ui.foundation.divider.FinikDividerStyle
 import io.github.chknkv.finik.ui.foundation.icon.FinikIcon
 import io.github.chknkv.finik.ui.foundation.icon.FinikIconConfig
 import io.github.chknkv.finik.ui.foundation.icon.FinikIconStyle
+import io.github.chknkv.finik.ui.theme.finikRipple
 
 /**
  * Displays a full-width information or action row. The text and optional leading badge
@@ -218,7 +218,7 @@ private fun CellChevron(style: FinikCellStyle, modifier: Modifier) {
 }
 
 /**
- * Merges static content or adds button semantics, press feedback and a keyboard focus ring.
+ * Merges static content or adds button semantics, a bounded ripple and a keyboard focus ring.
  *
  * @param style Resolved focus ring geometry and color.
  * @param onClick Action to perform after haptic feedback, or null for a static row.
@@ -251,7 +251,7 @@ private fun cellInteraction(style: FinikCellStyle, onClick: (() -> Unit)?): Modi
         }
         .clickable(
             interactionSource = interactions,
-            indication = LocalIndication.current,
+            indication = finikRipple(),
             role = Role.Button,
             onClick = {
                 haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)

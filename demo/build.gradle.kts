@@ -6,6 +6,38 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
+// Derive the Catalog's swatches from the library source without publishing palette primitives.
+val generateCatalogPalette = tasks.register("generateCatalogPalette") {
+    val palette = rootProject.layout.projectDirectory.file(
+        "library/src/commonMain/kotlin/io/github/chknkv/finik/ui/theme/config/FinikPalette.kt",
+    )
+    val output = layout.buildDirectory.dir("generated/catalogPalette/commonMain")
+    inputs.file(palette)
+    outputs.dir(output)
+    doLast {
+        val entries = palette.asFile.readLines().mapNotNull { line ->
+            val declaration = line.substringBefore("//").trim()
+            if (!declaration.startsWith("internal val ")) return@mapNotNull null
+            val name = declaration.removePrefix("internal val ").substringBefore('=').substringBefore(':').trim()
+            val value = declaration.substringAfter('=').trim()
+            require(value.startsWith("Color(")) { "Unsupported palette declaration: $name" }
+            "    \"$name\" to $value,"
+        }
+        check(entries.isNotEmpty()) { "No palette colors found in ${palette.asFile}" }
+        output.get().file("CatalogPalette.kt").asFile.writeText(
+            """
+            |package io.github.chknkv.finik.demo
+            |
+            |import androidx.compose.ui.graphics.Color
+            |
+            |internal val catalogPalette = listOf(
+            |${entries.joinToString("\n")}
+            |)
+            """.trimMargin(),
+        )
+    }
+}
+
 kotlin {
     listOf(
         iosArm64(),
@@ -29,8 +61,11 @@ kotlin {
         }
     }
     sourceSets {
+        commonMain { kotlin.srcDir(generateCatalogPalette) }
         commonMain.dependencies {
             implementation(project(":library"))
+            implementation(libs.androidx.navigationevent.compose)
+            implementation(libs.compose.animation.core)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
