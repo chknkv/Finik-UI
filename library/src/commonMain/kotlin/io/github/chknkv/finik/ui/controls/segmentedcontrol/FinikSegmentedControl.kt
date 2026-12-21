@@ -53,7 +53,7 @@ import kotlinx.coroutines.flow.flow
  * }
  * ```
  *
- * Customize the minimum height for one control while keeping the current theme's colors.
+ * Customize the minimum height and text padding. Each segment remains selectable across its full width.
  *
  * ```kotlin
  * import androidx.compose.runtime.Composable
@@ -72,7 +72,10 @@ import kotlinx.coroutines.flow.flow
  *         config = FinikSegmentedControlConfig("Period", listOf(Option(7, "Week"), Option(30, "Month"))),
  *         selectedId = period.intValue,
  *         onSelectedChange = { period.intValue = it },
- *         style = FinikSegmentedControlDefaults.style().copy(minHeight = 48.dp),
+ *         style = FinikSegmentedControlDefaults.style().copy(
+ *             minHeight = 48.dp,
+ *             segmentHorizontalPadding = 12.dp,
+ *         ),
  *     )
  * }
  * ```
@@ -136,7 +139,10 @@ fun FinikSegmentedControl(
                                     }
                                 },
                             )
-                            .padding(vertical = style.segmentVerticalPadding),
+                            .padding(
+                                horizontal = style.segmentHorizontalPadding,
+                                vertical = style.segmentVerticalPadding,
+                            ),
                         contentAlignment = Alignment.Center,
                     ) {
                         BasicText(

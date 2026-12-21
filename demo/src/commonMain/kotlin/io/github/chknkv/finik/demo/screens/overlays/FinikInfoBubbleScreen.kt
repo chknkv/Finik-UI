@@ -48,7 +48,7 @@ internal fun FinikInfoBubbleScreen(visible: Boolean) {
             visible = visible && active == Hint.EXPORT,
             onDismiss = { if (active == Hint.EXPORT) active = null },
         ) {
-            BubbleTrigger(CatalogText.export) { active = Hint.EXPORT }
+            OverlayTrigger(CatalogText.export) { active = Hint.EXPORT }
         }
         NextSection(CatalogText.variants)
         SampleCaption(CatalogText.preferredSide)
@@ -68,7 +68,7 @@ internal fun FinikInfoBubbleScreen(visible: Boolean) {
                         onDismiss = { if (active == hint) active = null },
                         modifier = Modifier.weight(1f),
                     ) {
-                        BubbleTrigger(CatalogText.option(side)) { active = hint }
+                        OverlayTrigger(CatalogText.option(side)) { active = hint }
                     }
                 }
             }
@@ -90,7 +90,7 @@ internal fun FinikInfoBubbleScreen(visible: Boolean) {
                 onDismiss = { if (active == Hint.CUSTOM) active = null },
                 style = FinikInfoBubbleDefaults.style().copy(horizontalPadding = SizeTokens.Spacing24.getSize()),
             ) {
-                BubbleTrigger(CatalogText.custom) { active = Hint.CUSTOM }
+                OverlayTrigger(CatalogText.custom) { active = Hint.CUSTOM }
             }
         }
     }
@@ -101,7 +101,7 @@ private enum class Hint(val side: Side? = null) {
 }
 
 @Composable
-private fun BubbleTrigger(text: String, onClick: () -> Unit) {
+internal fun OverlayTrigger(text: String, onClick: () -> Unit) {
     val shape = RoundedCornerShape(SizeTokens.Spacing12.getSize())
     Box(
         modifier = Modifier

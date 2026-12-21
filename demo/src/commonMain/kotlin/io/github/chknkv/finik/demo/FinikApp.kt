@@ -44,6 +44,7 @@ import io.github.chknkv.finik.demo.screens.essentials.tokens.SizesScreen
 import io.github.chknkv.finik.demo.screens.essentials.tokens.TokensScreen
 import io.github.chknkv.finik.demo.screens.essentials.tokens.TypographyScreen
 import io.github.chknkv.finik.demo.screens.overlays.FinikInfoBubbleScreen
+import io.github.chknkv.finik.demo.screens.overlays.FinikSnackbarScreen
 import io.github.chknkv.finik.demo.session.AppSession
 import io.github.chknkv.finik.demo.session.AppTheme
 import io.github.chknkv.finik.ui.theme.FinikTheme
@@ -76,6 +77,9 @@ fun FinikApp() {
                         val backAction = Modifier.semantics {
                             customActions = listOf(CustomAccessibilityAction(CatalogText.back, back))
                         }
+                        val samples = screen.verticalScroll(scroll)
+                            .windowInsetsPadding(bottomInset)
+                            .padding(vertical = SizeTokens.ScreenSectionGap.getSize())
                         when {
                             page == Page.HOME -> HomeScreen(appTheme, homeList, open, screen)
                             page == Page.COLORS -> ColorsScreen(screen, backAction)
@@ -84,10 +88,11 @@ fun FinikApp() {
                                 screen.windowInsetsPadding(bottomInset),
                                 backAction,
                             )
+                            page == Page.SNACKBAR -> FinikSnackbarScreen(visible, samples) {
+                                PageTitle(page, backAction)
+                            }
                             else -> Column(
-                                modifier = screen.verticalScroll(scroll)
-                                    .windowInsetsPadding(bottomInset)
-                                    .padding(vertical = SizeTokens.ScreenSectionGap.getSize()),
+                                modifier = samples,
                                 verticalArrangement = Arrangement.spacedBy(SizeTokens.ScreenControlContentGap.getSize()),
                             ) {
                                 when (page) {
@@ -105,12 +110,17 @@ fun FinikApp() {
 }
 
 @Composable
-private fun PageContent(page: Page, visible: Boolean, titleModifier: Modifier) {
+private fun PageTitle(page: Page, titleModifier: Modifier) {
     BasicText(
         text = page.title,
         modifier = titleModifier.semantics { heading() },
         style = TextStyles.Headline1.getTextStyle().copy(color = ColorTokens.TextPrimary.getThemedColor()),
     )
+}
+
+@Composable
+private fun PageContent(page: Page, visible: Boolean, titleModifier: Modifier) {
+    PageTitle(page, titleModifier)
     when (page) {
         Page.SIZES -> SizesScreen()
         Page.TYPOGRAPHY -> TypographyScreen()

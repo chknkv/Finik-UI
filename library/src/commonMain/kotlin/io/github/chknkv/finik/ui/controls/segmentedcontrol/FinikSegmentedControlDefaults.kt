@@ -32,6 +32,7 @@ object FinikSegmentedControlDefaults {
             minHeight = 36.dp,
             segmentInset = SizeTokens.Spacing0.getSize(),
             segmentShape = RoundedCornerShape(9.dp),
+            segmentHorizontalPadding = SizeTokens.Spacing8.getSize(),
             segmentVerticalPadding = SizeTokens.Spacing7.getSize(),
             segmentTextStyle = TextStyles.Label.getTextStyle(),
             textColor = ColorTokens.TextPrimary.getThemedColor(),

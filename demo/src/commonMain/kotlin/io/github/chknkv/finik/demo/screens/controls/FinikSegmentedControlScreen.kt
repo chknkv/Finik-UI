@@ -18,17 +18,40 @@ import io.github.chknkv.finik.ui.controls.segmentedcontrol.FinikSegmentedControl
 import io.github.chknkv.finik.ui.theme.FinikComponentStyles
 import io.github.chknkv.finik.ui.theme.FinikTheme
 import io.github.chknkv.finik.ui.theme.config.ColorTokens
+import io.github.chknkv.finik.ui.theme.config.SizeTokens
+import io.github.chknkv.finik.ui.theme.config.getSize
 import io.github.chknkv.finik.ui.theme.config.getThemedColor
 
 /** Demonstrates independent selections with default and nested style overrides. */
 @Composable
 internal fun FinikSegmentedControlScreen() {
-    var language by rememberSaveable { mutableIntStateOf(1) }
     var period by rememberSaveable { mutableIntStateOf(7) }
     val languages = remember {
         FinikSegmentedControlConfig(
             CatalogText.language,
             listOf(Option(1, CatalogText.english), Option(2, CatalogText.russian)),
+        )
+    }
+    val quarters = remember {
+        FinikSegmentedControlConfig(
+            CatalogText.quarter,
+            (1..4).map { Option(it, CatalogText.quarterNumber(it)) },
+        )
+    }
+    val goals = remember {
+        FinikSegmentedControlConfig(
+            CatalogText.readingGoal,
+            listOf(5, 10, 15, 20, 30).map { Option(it, CatalogText.minutes(it)) },
+        )
+    }
+    val notifications = remember {
+        FinikSegmentedControlConfig(
+            CatalogText.notifications,
+            listOf(
+                Option(1, CatalogText.allActivity),
+                Option(2, CatalogText.replies),
+                Option(3, CatalogText.mentions),
+            ),
         )
     }
     val periods = remember {
@@ -39,11 +62,13 @@ internal fun FinikSegmentedControlScreen() {
     }
 
     SampleColumn {
-        FinikSegmentedControl(
-            config = languages,
-            selectedId = language,
-            onSelectedChange = { language = it },
-        )
+        SelectionSample(languages)
+
+        NextSection(CatalogText.variants)
+        SelectionSample(quarters)
+        SelectionSample(goals)
+        SelectionSample(notifications)
+
         NextSection(CatalogText.overrides)
         FinikTheme(
             colors = mapOf(
@@ -69,9 +94,22 @@ internal fun FinikSegmentedControlScreen() {
                     config = periods,
                     selectedId = period,
                     onSelectedChange = { period = it },
-                    style = FinikSegmentedControlDefaults.style().copy(minHeight = 48.dp),
+                    style = FinikSegmentedControlDefaults.style().copy(
+                        minHeight = 48.dp,
+                        segmentHorizontalPadding = SizeTokens.Spacing12.getSize(),
+                    ),
                 )
             }
         }
     }
+}
+
+@Composable
+private fun SelectionSample(config: FinikSegmentedControlConfig) {
+    var selectedId by rememberSaveable { mutableIntStateOf(config.options.first().id) }
+    FinikSegmentedControl(
+        config = config,
+        selectedId = selectedId,
+        onSelectedChange = { selectedId = it },
+    )
 }

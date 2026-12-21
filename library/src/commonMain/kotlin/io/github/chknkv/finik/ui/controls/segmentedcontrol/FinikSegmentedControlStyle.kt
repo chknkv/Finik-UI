@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 /**
  * Resolved appearance of a [FinikSegmentedControl]. Copy the result of
@@ -24,6 +25,9 @@ import androidx.compose.ui.unit.Dp
  * @property textColor Text color of unselected options.
  * @property selectedTextColor Text color of the selected option.
  * @property selectedBackgroundColor Fill behind the selected option.
+ * @property segmentHorizontalPadding Space on each side of the option text, inside the
+ * selectable area. The theme supplies 8 dp by default. Direct constructor calls that omit
+ * this value keep the previous edge-to-edge layout.
  */
 @Immutable
 data class FinikSegmentedControlStyle(
@@ -41,4 +45,5 @@ data class FinikSegmentedControlStyle(
     val textColor: Color,
     val selectedTextColor: Color,
     val selectedBackgroundColor: Color,
+    val segmentHorizontalPadding: Dp = 0.dp,
 )

@@ -150,7 +150,7 @@ private fun batteryIcon(): ImageVector =
 
 /** Builds a two-tone sample image from the current palette. */
 @Composable
-private fun bookmarkIcon(): ImageVector {
+internal fun bookmarkIcon(): ImageVector {
     val primary = ColorTokens.AccentForeground.getThemedColor()
     val secondary = ColorTokens.WarningForeground.getThemedColor()
     return remember(primary, secondary) {

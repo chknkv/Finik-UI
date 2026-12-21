@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
 import io.github.chknkv.finik.demo.CatalogText
@@ -33,11 +34,23 @@ internal fun TypographyScreen() {
             FinikSurface(modifier = Modifier.fillMaxWidth(), style = surface) {
                 Column(verticalArrangement = Arrangement.spacedBy(SizeTokens.Spacing12.getSize())) {
                     TokenDetails(token.name, details.joinToString(" · "))
-                    BasicText(CatalogText.specimen, style = style.copy(color = primary))
+                    BasicText(
+                        text = CatalogText.specimen,
+                        style = style.copy(color = primary),
+                        maxLines = token.specimenLines(),
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
     }
+}
+
+private fun TextStyles.specimenLines(): Int = when (this) {
+    TextStyles.DisplayNumber, TextStyles.DisplayTitle -> 2
+    TextStyles.Headline1, TextStyles.Headline2, TextStyles.Headline3,
+    TextStyles.TitleLarge, TextStyles.Title, TextStyles.TitleSmall -> 3
+    else -> 4
 }
 
 private fun TextUnit.display() = value.display() + if (isSp) " sp" else " em"
