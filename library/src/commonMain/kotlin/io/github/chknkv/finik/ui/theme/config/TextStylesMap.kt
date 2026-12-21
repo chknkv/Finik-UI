@@ -67,7 +67,7 @@ fun textStylesMap(): Map<TextStyles, TextStyle> = mapOf(
     ),
     TextStyles.TitleSmall to TextStyle(
         fontSize = 16.sp,
-        lineHeight = 21.sp,
+        lineHeight = 16.8.sp,
         fontWeight = FontWeight.SemiBold,
         letterSpacing = 0.sp,
         fontFamily = FontFamily.Default,
@@ -113,7 +113,7 @@ fun textStylesMap(): Map<TextStyles, TextStyle> = mapOf(
     ),
     TextStyles.BodySmall to TextStyle(
         fontSize = 13.5.sp,
-        lineHeight = 20.5.sp,
+        lineHeight = 16.4.sp,
         fontWeight = FontWeight.Normal,
         letterSpacing = 0.sp,
         fontFamily = FontFamily.Default,

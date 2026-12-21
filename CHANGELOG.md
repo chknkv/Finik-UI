@@ -12,6 +12,10 @@
 
 ### Changed
 
+- Under `FinikTheme`, clickable `FinikCell` rows (including those in `FinikCellGroup`) and unselected `FinikSegmentedControl` options now show a bounded ripple on quick taps and long presses. Pressing the selected option again produces no ripple, callback, or haptic feedback.
+  - The ripple uses `ColorTokens.TextPrimary` at 10% opacity by default and respects explicit `ColorTokens.PressedOverlay` and `LocalIndication` overrides. The library now depends on Compose `material-ripple`.
+- In light mode, `ColorTokens.Surface` changed from `#EAE9E9` to `#FBFAFA`. This makes `FinikSurface` and `FinikCellGroup` lighter than the screen background. `ColorTokens.Background` and the dark palette are unchanged.
+- Default line heights decreased from `21.sp` to `16.8.sp` for `TextStyles.TitleSmall` and from `20.5.sp` to `16.4.sp` for `TextStyles.BodySmall`. Font sizes are unchanged. To keep the previous line heights, override these styles through the `textStyles` parameter of `FinikTheme`.
 - `FinikCell` uses `FinikIcon` for its leading image. The cell's existing style still controls the image and badge.
 - `FinikCell` now uses `FinikDivider` for its bottom line. The existing `divider`, `dividerColor`, and `dividerThickness` settings still apply.
 - `FinikCellGroup` now uses one `FinikSurface` for the background, shape, and outline. The outline adds no padding, and dividers appear only between rows. Setting `outlineWidth = 0.dp` now hides the outline.
