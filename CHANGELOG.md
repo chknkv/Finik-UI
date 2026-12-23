@@ -4,6 +4,7 @@
 
 ### Added
 
+- `FinikLoader` shows a rotating accent arc for indeterminate progress. Choose `SMALL` (16 dp), `MEDIUM` (24 dp, default), or `LARGE` (36 dp). An optional caption below the ring defaults to two lines. Set `maxLines` to change the limit. Customize the ring and caption through `FinikComponentStyles.loader` or `FinikLoaderDefaults.style(config.size).copy(...)` for one instance.
 - `FinikSnackbar` displays a message with an optional icon, subtitle, action and close button. When space is tight, the controls move below the text. Customize individual messages or set `FinikComponentStyles.snackbar` for a subtree.
 - `FinikSnackbarHost` shows one message at a time in the order received, above system bars and the keyboard. `FinikSnackbarHostState.show()` returns `ACTION_PERFORMED`, `DISMISSED` or `TIMEOUT`. Short and long messages stay visible for 4 and 10 seconds by default, subject to accessibility settings. Use `FinikComponentStyles.snackbarHost` to customize placement and message styling.
 - `FinikIcon` displays a caller-provided painter with an optional shaped background. Choose from five sizes, seven tones and three background shapes. Use `FinikIconConfig.Tone.ORIGINAL` to preserve image colors. Customize the style per instance or through `FinikComponentStyles.icon`. A hidden background takes up no space.
@@ -14,7 +15,6 @@
 
 ### Changed
 
-- A trailing lambda passed to `FinikComponentStyles` now configures `snackbarHost`. If you used a trailing lambda to style cell groups in 0.2.0, switch to `FinikComponentStyles(cellGroup = { ... })`.
 - Under `FinikTheme`, clickable `FinikCell` rows (including those in `FinikCellGroup`) and unselected `FinikSegmentedControl` options now show a bounded ripple on quick taps and long presses. Pressing the selected option again produces no ripple, callback, or haptic feedback.
   - The ripple uses `ColorTokens.TextPrimary` at 10% opacity by default and respects explicit `ColorTokens.PressedOverlay` and `LocalIndication` overrides. The library now depends on Compose `material-ripple`.
 - In light mode, `ColorTokens.Surface` changed from `#EAE9E9` to `#FBFAFA`. This makes `FinikSurface` and `FinikCellGroup` lighter than the screen background. `ColorTokens.Background` and the dark palette are unchanged.
