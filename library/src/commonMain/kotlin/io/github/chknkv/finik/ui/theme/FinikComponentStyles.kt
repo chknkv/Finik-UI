@@ -9,6 +9,7 @@ import io.github.chknkv.finik.ui.datadisplay.label.FinikLabelStyle
 import io.github.chknkv.finik.ui.foundation.divider.FinikDividerStyle
 import io.github.chknkv.finik.ui.foundation.icon.FinikIconStyle
 import io.github.chknkv.finik.ui.foundation.surface.FinikSurfaceStyle
+import io.github.chknkv.finik.ui.loading.loader.FinikLoaderStyle
 import io.github.chknkv.finik.ui.overlays.infobubble.FinikInfoBubbleStyle
 import io.github.chknkv.finik.ui.overlays.snackbar.FinikSnackbarStyle
 import io.github.chknkv.finik.ui.overlays.snackbarhost.FinikSnackbarHostStyle
@@ -36,6 +37,8 @@ import io.github.chknkv.finik.ui.overlays.snackbarhost.FinikSnackbarHostStyle
  * @property snackbar Transforms each message after parent customizations. Defaults to identity.
  * @property snackbarHost Transforms host placement and the resolved snackbar style after parent
  * customizations. The default preserves both.
+ * @property loader Transforms each loader style after parent customizations.
+ * The default preserves the resolved ring and caption appearance.
  */
 @Immutable
 class FinikComponentStyles(
@@ -49,6 +52,7 @@ class FinikComponentStyles(
     val icon: @Composable (FinikIconStyle) -> FinikIconStyle = { it },
     val snackbar: @Composable (FinikSnackbarStyle) -> FinikSnackbarStyle = { it },
     val snackbarHost: @Composable (FinikSnackbarHostStyle) -> FinikSnackbarHostStyle = { it },
+    val loader: @Composable (FinikLoaderStyle) -> FinikLoaderStyle = { it },
 ) {
     /**
      * Combines the transforms of two nested themes.
@@ -67,5 +71,6 @@ class FinikComponentStyles(
             icon = { defaults -> overrides.icon(icon(defaults)) },
             snackbar = { defaults -> overrides.snackbar(snackbar(defaults)) },
             snackbarHost = { defaults -> overrides.snackbarHost(snackbarHost(defaults)) },
+            loader = { defaults -> overrides.loader(loader(defaults)) },
         )
 }

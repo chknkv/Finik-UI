@@ -35,6 +35,7 @@ import io.github.chknkv.finik.demo.screens.cells.FinikCellGroupScreen
 import io.github.chknkv.finik.demo.screens.cells.FinikCellScreen
 import io.github.chknkv.finik.demo.screens.controls.FinikSegmentedControlScreen
 import io.github.chknkv.finik.demo.screens.datadisplay.FinikLabelScreen
+import io.github.chknkv.finik.demo.screens.loading.FinikLoaderScreen
 import io.github.chknkv.finik.demo.screens.essentials.foundation.FinikDividerScreen
 import io.github.chknkv.finik.demo.screens.essentials.foundation.FinikIconScreen
 import io.github.chknkv.finik.demo.screens.essentials.foundation.FinikSurfaceScreen
@@ -131,6 +132,7 @@ private fun PageContent(page: Page, visible: Boolean, titleModifier: Modifier) {
         Page.CELL_GROUP -> FinikCellGroupScreen()
         Page.SEGMENTS -> FinikSegmentedControlScreen()
         Page.LABEL -> FinikLabelScreen()
+        Page.LOADER -> FinikLoaderScreen()
         Page.BUBBLE -> FinikInfoBubbleScreen(visible)
         else -> error("Missing samples for ${page.name}")
     }

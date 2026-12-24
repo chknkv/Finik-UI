@@ -97,7 +97,7 @@ internal enum class Page(
     TEXT_AREA(Category.INPUTS, "FinikTextArea", "Write multiple lines of text.", task = 55),
     TEXT_FIELD(Category.INPUTS, "FinikTextField", "Enter a single line of text.", task = 52),
 
-    LOADER(Category.LOADING, "FinikLoader", "Indicate ongoing work.", task = 34),
+    LOADER(134, Category.LOADING, "FinikLoader", "Indicate ongoing work."),
     PULL_TO_REFRESH(Category.LOADING, "FinikPullToRefresh", "Pull down to refresh content.", task = 68),
     SHIMMER(Category.LOADING, "FinikShimmer", "Preview content while it loads.", task = 67),
 
@@ -157,6 +157,9 @@ internal object CatalogText {
     const val default = "Default"
     const val variants = "Variants"
     const val overrides = "Style overrides"
+    const val loading = "Loading"
+    const val loadingArticles = "Loading articles"
+    const val loadingDetails = "Preparing your library\nPlease wait"
     const val specimen = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor " +
         "incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation " +
         "ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit " +
